@@ -495,8 +495,7 @@
         <table>
           <thead>
             <tr>
-              <th class="num">KC điểm đầu (km)</th>
-              <th class="num">KC điểm đích (km)</th>
+              <th class="num">Khoảng cách (km)</th>
               <th>Ngày/tháng/năm</th>
               <th>Địa chỉ lắp đặt</th>
               <th>Chi tiết hàn nối</th>
@@ -680,23 +679,19 @@
       </div>
       <div class="form-group">
         <label>Khoảng cách từ điểm xuất phát (km) *</label>
-        <input type="number" id="mxDistance" value="0.15" min="0" step="any" required oninput="onMxStartDistInput()" />
-      </div>
-      <div class="form-group">
-        <label>Khoảng cách đến điểm đích (km) *</label>
-        <input type="number" id="mxDistanceToEnd" value="" min="0" step="any" required placeholder="VD: 4.38" oninput="onMxEndDistInput()" />
+        <input type="number" id="mxDistance" value="0.15" min="0" step="any" oninput="updateMxPreviewCode()" />
       </div>
       <div class="form-group">
         <label>Suy hao</label>
         <input type="text" id="mxAttenuation" placeholder="VD: 0.15 dB hoặc SH-01 (1.2 dB)" />
       </div>
-      <div class="form-group">
-        <label>Độ dài cáp chèn thêm (+) / bớt đi (-) (m) *</label>
-        <input type="number" id="mxAddedLen" value="0" step="any" required placeholder="Bắt buộc nhập (VD: 0, +30 hoặc -15)" />
-      </div>
       <div class="form-group full">
         <label>Chi tiết hàn nối</label>
         <input type="text" id="mxSpliceDetail" placeholder="VD: Hàn thẳng sợi 1-12, rẽ nhánh sợi 13-24 sang hướng B" />
+      </div>
+      <div class="form-group full">
+        <label>Độ dài cáp chèn thêm (+) / bớt đi (-) (m) *</label>
+        <input type="number" id="mxAddedLen" value="30" step="any" placeholder="VD: +30 hoặc -15" />
       </div>
     </div>
     <div class="modal-footer">
@@ -1474,43 +1469,18 @@
     `;
   }
 
-  function getRouteTotalKm(route) {
-    const { routeTotal } = calcRouteLengths(route);
-    // routeTotal can be in meters (e.g. 4530) or km if user entered km; check scale against manholes
-    const maxMxDist = route.manholes.reduce((m, x) => Math.max(m, Number(x.distance) || 0), 0);
-    if (routeTotal > 0 && maxMxDist > 0 && routeTotal / maxMxDist > 100) {
-      return Number((routeTotal / 1000).toFixed(4));
-    }
-    return routeTotal;
-  }
-
-  function getMxDistanceToEnd(route, mx) {
-    if (mx.distanceToEnd !== undefined && mx.distanceToEnd !== null && String(mx.distanceToEnd).trim() !== "") {
-      return Number(mx.distanceToEnd);
-    }
-    const totalKm = getRouteTotalKm(route);
-    const startKm = Number(mx.distance) || 0;
-    return Math.max(0, Number((totalKm - startKm).toFixed(4)));
-  }
-
   function renderMxTable() {
     const route = getActiveRoute();
     const tbody = document.getElementById("mxTableBody");
     const odfNode = getOdfNode(route);
     const viewerMode = isViewerRole();
     const adminMode = isAdminRole();
-    const totalKm = getRouteTotalKm(route);
-    const odfDistStart = Number(odfNode.distance) || 0;
-    const odfDistEnd = odfNode.distanceToEnd !== undefined && odfNode.distanceToEnd !== ""
-      ? Number(odfNode.distanceToEnd)
-      : Math.max(0, Number((totalKm - odfDistStart).toFixed(4)));
 
     const odfRowHtml = `
       <tr style="background:#f0f9ff; cursor:${viewerMode ? "default" : "pointer"};"
           title="${viewerMode ? "Chế độ chỉ xem" : "Nhấp đúp để cập nhật thông tin ODF"}"
           ${viewerMode ? "" : 'ondblclick="openEditOdfRowModal()"'}>
-        <td class="num" style="font-weight:700;">${formatKm(odfDistStart)}</td>
-        <td class="num" style="font-weight:600; color:#0369a1;">${formatKm(odfDistEnd)}</td>
+        <td class="num" style="font-weight:700;">${formatKm(odfNode.distance || 0)}</td>
         <td>${escapeHtml(formatDateDisplay(odfNode.date || ""))}</td>
         <td><b style="color:#0369a1;">ODF</b> - ${escapeHtml(odfNode.address || "")}</td>
         <td>${escapeHtml(odfNode.spliceDetail || "")}</td>
@@ -1521,13 +1491,11 @@
       const adminDelBtn = adminMode
         ? ` <button class="btn-danger btn-sm" style="float:right; padding:1px 6px; font-size:11px;" title="Admin: Xóa măng xông ${escapeHtml(mx.name)}" onclick="event.stopPropagation(); deleteMx('${mx.id}')">Xóa</button>`
         : "";
-      const distToEnd = getMxDistanceToEnd(route, mx);
       return `
         <tr style="cursor:${viewerMode ? "default" : "pointer"};"
             title="${viewerMode ? "Chế độ chỉ xem" : `Nhấp để sửa thông tin ${escapeHtml(mx.name)}`}"
             ${viewerMode ? "" : `onclick="openEditMxModal('${mx.id}')"`}>
           <td class="num" style="font-weight:700;">${formatKm(mx.distance)}</td>
-          <td class="num" style="font-weight:600; color:#0369a1;">${formatKm(distToEnd)}</td>
           <td>${escapeHtml(formatDateDisplay(mx.date || ""))}</td>
           <td><b style="color:var(--primary);">${escapeHtml(mx.name)}</b> - ${escapeHtml(mx.address)}</td>
           <td>${escapeHtml(mx.spliceDetail || "")}${adminDelBtn}</td>
@@ -1791,41 +1759,8 @@
     renderAll();
   }
 
-  function onMxStartDistInput() {
-    updateMxPreviewCode();
-    const route = getActiveRoute();
-    const startRaw = document.getElementById("mxDistance").value.trim();
-    const endEl = document.getElementById("mxDistanceToEnd");
-    if (startRaw !== "" && !isNaN(Number(startRaw)) && route) {
-      const totalKm = getRouteTotalKm(route);
-      if (totalKm > 0) {
-        const rem = Math.max(0, Number((totalKm - Number(startRaw)).toFixed(4)));
-        endEl.value = rem;
-      }
-    }
-  }
-
-  function onMxEndDistInput() {
-    // Allow user to freely edit distance to destination; if start distance is empty and route total is known, auto-fill start distance
-    const route = getActiveRoute();
-    const startEl = document.getElementById("mxDistance");
-    const endRaw = document.getElementById("mxDistanceToEnd").value.trim();
-    if (startEl.value.trim() === "" && endRaw !== "" && !isNaN(Number(endRaw)) && route) {
-      const totalKm = getRouteTotalKm(route);
-      if (totalKm > 0) {
-        startEl.value = Math.max(0, Number((totalKm - Number(endRaw)).toFixed(4)));
-        updateMxPreviewCode();
-      }
-    }
-  }
-
   function openMxModal() {
     if (!canEditData()) return;
-    const route = getActiveRoute();
-    const totalKm = route ? getRouteTotalKm(route) : 0;
-    const defaultStart = 0.15;
-    const defaultEnd = totalKm > 0 ? Math.max(0, Number((totalKm - defaultStart).toFixed(4))) : 0;
-
     editingMxId = null;
     document.getElementById("mxDeleteBtn").classList.add("hidden");
     document.getElementById("mxModalTitle").textContent = "Chèn Măng xông mới trên tuyến";
@@ -1834,9 +1769,8 @@
     document.getElementById("mxDate").value = getTodayInputValue();
     document.getElementById("mxGps").value = "";
     document.getElementById("mxAddress").value = "";
-    document.getElementById("mxDistance").value = defaultStart;
-    document.getElementById("mxDistanceToEnd").value = defaultEnd;
-    document.getElementById("mxAddedLen").value = 0;
+    document.getElementById("mxDistance").value = 0.15;
+    document.getElementById("mxAddedLen").value = 30;
     document.getElementById("mxSpliceDetail").value = "";
     document.getElementById("mxAttenuation").value = "";
     updateMxPreviewCode();
@@ -1861,8 +1795,7 @@
     document.getElementById("mxGps").value = mx.gps || "";
     document.getElementById("mxAddress").value = mx.address;
     document.getElementById("mxDistance").value = mx.distance;
-    document.getElementById("mxDistanceToEnd").value = getMxDistanceToEnd(route, mx);
-    document.getElementById("mxAddedLen").value = (mx.addedLen !== undefined && mx.addedLen !== null) ? mx.addedLen : 0;
+    document.getElementById("mxAddedLen").value = mx.addedLen;
     document.getElementById("mxSpliceDetail").value = mx.spliceDetail || "";
     document.getElementById("mxAttenuation").value = mx.attenuation !== undefined ? mx.attenuation : (mx.note || "");
     updateMxPreviewCode();
@@ -1875,36 +1808,15 @@
     const date = document.getElementById("mxDate").value || getTodayInputValue();
     const gps = document.getElementById("mxGps").value.trim();
     const address = document.getElementById("mxAddress").value.trim();
-    const distStartRaw = document.getElementById("mxDistance").value.trim();
-    const distEndRaw = document.getElementById("mxDistanceToEnd").value.trim();
-    const addedLenRaw = document.getElementById("mxAddedLen").value.trim();
+    const distance = Number(document.getElementById("mxDistance").value) || 0;
+    const addedLen = Number(document.getElementById("mxAddedLen").value) || 0;
     const spliceDetail = document.getElementById("mxSpliceDetail").value.trim();
     const attenuation = document.getElementById("mxAttenuation").value.trim();
 
     if (!address) {
       alert("Vui lòng nhập địa chỉ lắp đặt măng xông!");
-      document.getElementById("mxAddress").focus();
       return;
     }
-    if (distStartRaw === "" || isNaN(Number(distStartRaw)) || Number(distStartRaw) < 0) {
-      alert("Khoảng cách từ điểm xuất phát (km) không được để trống và phải >= 0!");
-      document.getElementById("mxDistance").focus();
-      return;
-    }
-    if (distEndRaw === "" || isNaN(Number(distEndRaw)) || Number(distEndRaw) < 0) {
-      alert("Khoảng cách đến điểm đích (km) không được để trống và phải >= 0!");
-      document.getElementById("mxDistanceToEnd").focus();
-      return;
-    }
-    if (addedLenRaw === "" || isNaN(Number(addedLenRaw))) {
-      alert("Khoảng cách / độ dài cáp chèn thêm (+) hoặc bớt đi (-) không được để trống (nhập 0 nếu không thay đổi)!");
-      document.getElementById("mxAddedLen").focus();
-      return;
-    }
-
-    const distance = Number(distStartRaw);
-    const distanceToEnd = Number(distEndRaw);
-    const addedLen = Number(addedLenRaw);
 
     const route = getActiveRoute();
     const oldTotal = calcRouteLengths(route).routeTotal;
@@ -1917,7 +1829,6 @@
         mx.gps = gps;
         mx.address = address;
         mx.distance = distance;
-        mx.distanceToEnd = distanceToEnd;
         mx.addedLen = addedLen;
         mx.spliceDetail = spliceDetail;
         mx.attenuation = attenuation;
@@ -1931,7 +1842,6 @@
         gps,
         address,
         distance,
-        distanceToEnd,
         addedLen,
         spliceDetail,
         attenuation
@@ -2009,12 +1919,6 @@
     const { managedTotal, routeTotal } = calcRouteLengths(route);
     const odfNode = getOdfNode(route);
 
-    const totalKm = getRouteTotalKm(route);
-    const odfDistStart = Number(odfNode.distance) || 0;
-    const odfDistEnd = odfNode.distanceToEnd !== undefined && odfNode.distanceToEnd !== ""
-      ? Number(odfNode.distanceToEnd)
-      : Math.max(0, Number((totalKm - odfDistStart).toFixed(4)));
-
     const headers = [
       "Tên tuyến cáp",
       "Ký hiệu",
@@ -2022,8 +1926,7 @@
       "Ngày/tháng/năm",
       "Địa chỉ lắp đặt",
       "GPS",
-      "Khoảng cách từ điểm đầu (km)",
-      "Khoảng cách đến điểm đích (km)",
+      "Khoảng cách (km)",
       "Chi tiết hàn nối",
       "Suy hao",
       "Dài thêm / bớt (m)",
@@ -2038,8 +1941,7 @@
       formatDateDisplay(odfNode.date || ""),
       odfNode.address || "",
       odfNode.gps || "",
-      odfDistStart,
-      odfDistEnd,
+      Number(formatKm(odfNode.distance || 0).replace(/,/g, ".")) || (Number(odfNode.distance) || 0),
       odfNode.spliceDetail || "",
       odfNode.attenuation || "",
       Number(odfNode.addedLen) || 0,
@@ -2055,7 +1957,6 @@
       m.address,
       m.gps || "",
       Number(m.distance) || 0,
-      getMxDistanceToEnd(route, m),
       m.spliceDetail || "",
       m.attenuation !== undefined ? m.attenuation : (m.note || ""),
       m.addedLen,

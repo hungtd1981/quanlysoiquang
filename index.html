@@ -32,6 +32,7 @@
       font-size: 13px;
     }
 
+    /* Header */
     header {
       background: linear-gradient(135deg, #0b3963, #165996);
       color: #fff;
@@ -43,10 +44,25 @@
       gap: 12px;
       box-shadow: 0 2px 6px rgba(0,0,0,0.15);
     }
-    header h1 { margin: 0; font-size: 17px; font-weight: 700; letter-spacing: 0.2px; }
-    header .sub { font-size: 12px; opacity: 0.88; margin-top: 2px; }
-    .header-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    header h1 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+    header .sub {
+      font-size: 12px;
+      opacity: 0.88;
+      margin-top: 2px;
+    }
+    .header-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
 
+    /* Cloud Status Bar */
     .cloud-bar {
       background: #0f172a;
       color: #e2e8f0;
@@ -58,8 +74,18 @@
       gap: 10px;
       font-size: 12px;
     }
-    .cloud-status { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+    .cloud-status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+    }
     .dot-online { background: #22c55e; box-shadow: 0 0 6px #22c55e; }
     .dot-local { background: #f59e0b; }
     .dot-error { background: #ef4444; }
@@ -72,6 +98,7 @@
       color: #38bdf8;
     }
 
+    /* Buttons */
     button, .btn {
       cursor: pointer;
       border: 1px solid transparent;
@@ -84,7 +111,10 @@
       align-items: center;
       gap: 5px;
     }
-    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
     .btn-primary { background: var(--primary); color: #fff; }
     .btn-primary:hover:not(:disabled) { background: var(--primary-light); }
     .btn-light { background: rgba(255,255,255,0.15); color: #fff; border-color: rgba(255,255,255,0.3); }
@@ -99,7 +129,14 @@
     .btn-danger:hover:not(:disabled) { background: #991b1b; }
     .btn-sm { padding: 4px 8px; font-size: 11.5px; }
 
-    .container { max-width: 1600px; margin: 0 auto; padding: 14px 18px; }
+    /* Layout */
+    .container {
+      max-width: 1600px;
+      margin: 0 auto;
+      padding: 14px 18px;
+    }
+
+    /* Route Tabs Bar */
     .route-bar {
       background: var(--card);
       border: 1px solid var(--border);
@@ -112,7 +149,12 @@
       justify-content: space-between;
       gap: 10px;
     }
-    .route-tabs { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .route-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
     .route-tab {
       padding: 6px 12px;
       border-radius: 6px;
@@ -122,20 +164,50 @@
       font-weight: 600;
       cursor: pointer;
     }
-    .route-tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .route-tab.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
 
+    /* Summary Cards */
     .metrics-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 10px;
       margin-bottom: 14px;
     }
-    .metric-card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; }
-    .metric-label { font-size: 11.5px; color: var(--muted); font-weight: 600; text-transform: uppercase; }
-    .metric-value { font-size: 19px; font-weight: 700; margin-top: 4px; color: var(--primary); }
-    .metric-sub { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
+    .metric-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 14px;
+    }
+    .metric-label {
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+    .metric-value {
+      font-size: 19px;
+      font-weight: 700;
+      margin-top: 4px;
+      color: var(--primary);
+    }
+    .metric-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
 
-    .view-nav { display: flex; gap: 6px; border-bottom: 2px solid var(--border); margin-bottom: 14px; }
+    /* Main Tabs */
+    .view-nav {
+      display: flex;
+      gap: 6px;
+      border-bottom: 2px solid var(--border);
+      margin-bottom: 14px;
+    }
     .view-btn {
       background: transparent;
       border: none;
@@ -146,24 +218,110 @@
       color: var(--muted);
       margin-bottom: -2px;
     }
-    .view-btn.active { color: var(--primary); border-bottom-color: var(--primary); font-weight: 700; }
+    .view-btn.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+      font-weight: 700;
+    }
 
-    .panel { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 14px; margin-bottom: 14px; }
-    .panel-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
-    .panel-title { font-size: 14.5px; font-weight: 700; margin: 0; color: var(--primary); }
+    /* Cards & Panels */
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .panel-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      margin: 0;
+      color: var(--primary);
+    }
 
-    .table-wrap { width: 100%; overflow-x: hidden; border: 1px solid var(--border); border-radius: 6px; }
-    table { width: 100%; table-layout: auto; border-collapse: collapse; white-space: normal; word-break: break-word; overflow-wrap: anywhere; }
-    th, td { border: 1px solid #e2e8f0; padding: 6px 7px; text-align: left; vertical-align: middle; line-height: 1.35; }
-    th { background: #f1f5f9; font-weight: 700; color: #1e293b; position: sticky; top: 0; z-index: 2; }
+    /* Dynamic Events (MX & SH) Cards */
+    .events-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(490px, 1fr));
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    /* Tables - Tự động co giãn theo lượng ký tự để gói gọn trong 1 khuôn hình */
+    .table-wrap {
+      width: 100%;
+      overflow-x: hidden;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+    }
+    table {
+      width: 100%;
+      table-layout: auto;
+      border-collapse: collapse;
+      white-space: normal;
+      word-break: break-word;
+      overflow-wrap: anywhere;
+    }
+    th, td {
+      border: 1px solid #e2e8f0;
+      padding: 6px 7px;
+      text-align: left;
+      vertical-align: middle;
+      line-height: 1.35;
+    }
+    th {
+      background: #f1f5f9;
+      font-weight: 700;
+      color: #1e293b;
+      position: sticky;
+      top: 0;
+      z-index: 2;
+    }
+    th.col-mx { background: #fef3c7; color: #92400e; }
+    th.col-sh { background: #fee2e2; color: #991b1b; }
+    th.col-calc { background: #e0f2fe; color: #075985; }
     tr:hover td { background: #f8fafc; }
 
-    .badge { display: inline-block; padding: 2px 7px; border-radius: 12px; font-size: 11px; font-weight: 700; }
+    /* Inline Inputs in Table */
+    td input, td select {
+      width: 100%;
+      min-width: 75px;
+      padding: 4px 6px;
+      border: 1px solid transparent;
+      border-radius: 4px;
+      font-size: 12.5px;
+      background: transparent;
+      color: var(--text);
+    }
+    td input:hover, td select:hover, td input:focus, td select:focus {
+      border-color: var(--primary-light);
+      background: #fff;
+      outline: none;
+    }
+    td input[type="number"] { text-align: right; font-variant-numeric: tabular-nums; }
+
+    /* Badges */
+    .badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 700;
+    }
     .badge-active { background: var(--info-bg); color: var(--info); }
     .badge-free { background: var(--success-bg); color: var(--success); }
     .badge-fault { background: var(--danger-bg); color: var(--danger); }
     .badge-warn { background: var(--warning-bg); color: var(--warning); }
 
+    /* Forms & Modals */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -186,7 +344,11 @@
       overflow-y: auto;
     }
     .modal h3 { margin: 0 0 14px; font-size: 16px; color: var(--primary); }
-    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
     .form-group { display: flex; flex-direction: column; gap: 4px; }
     .form-group.full { grid-column: 1 / -1; }
     .form-group label { font-size: 12px; font-weight: 600; color: #334155; }
@@ -197,16 +359,57 @@
       font-size: 13px;
       font-family: inherit;
     }
-    .form-group textarea { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 12px; min-height: 115px; }
-    .form-group input[readonly] { background: #f1f5f9; color: var(--primary); font-weight: 700; }
-    .preview-box { background: #f0f9ff; border: 1px dashed #7dd3fc; color: #0369a1; padding: 7px 10px; border-radius: 6px; font-size: 12px; font-weight: 600; }
-    .modal-footer { margin-top: 16px; display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+    .form-group textarea {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      min-height: 115px;
+    }
+    .form-group input[readonly] {
+      background: #f1f5f9;
+      color: var(--primary);
+      font-weight: 700;
+    }
+    .preview-box {
+      background: #f0f9ff;
+      border: 1px dashed #7dd3fc;
+      color: #0369a1;
+      padding: 7px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .modal-footer {
+      margin-top: 16px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
 
-    .filter-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    .filter-row input, .filter-row select { padding: 6px 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 12.5px; }
+    /* Filter Bar */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .filter-row input, .filter-row select {
+      padding: 6px 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 12.5px;
+    }
+
+    .report-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(480px, 1fr));
+      gap: 14px;
+    }
     .num { text-align: right; font-variant-numeric: tabular-nums; }
+    .action-group { display: flex; gap: 4px; }
     .hidden { display: none !important; }
 
+    /* Toast */
     .toast {
       position: fixed;
       bottom: 18px;
@@ -244,6 +447,7 @@
   </div>
 </header>
 
+<!-- Thanh trạng thái kết nối Firebase & Tài khoản trạm -->
 <div class="cloud-bar">
   <div class="cloud-status">
     <span class="dot dot-local" id="cloudDot"></span>
@@ -259,6 +463,7 @@
 </div>
 
 <div class="container">
+  <!-- Thanh chọn tuyến cáp -->
   <div class="route-bar">
     <div class="route-tabs" id="routeTabs"></div>
     <div style="display:flex; gap:6px; align-items:center;">
@@ -267,14 +472,17 @@
     </div>
   </div>
 
+  <!-- Thẻ tổng hợp nhanh thông số tuyến đang chọn -->
   <div class="metrics-grid" id="metricsGrid"></div>
 
+  <!-- Điều hướng chế độ xem -->
   <div class="view-nav">
     <button class="view-btn active" id="tabBtnMain" onclick="switchView('main')">1. Danh sách Măng xông & Biến động tuyến</button>
     <button class="view-btn" id="tabBtnReport" onclick="switchView('report')">2. Báo cáo suy hao tuyến hiện tại</button>
     <button class="view-btn" id="tabBtnAllReport" onclick="switchView('all_report')">3. Thống kê suy hao toàn tuyến & Thời gian đo kiểm</button>
   </div>
 
+  <!-- VIEW 1: BẢNG DỮ LIỆU MĂNG XÔNG -->
   <div id="viewMain">
     <div class="panel">
       <div class="panel-header">
@@ -301,6 +509,7 @@
     </div>
   </div>
 
+  <!-- VIEW 2: BÁO CÁO THỐNG KÊ CÁC ĐIỂM SUY HAO -->
   <div id="viewReport" class="hidden">
     <div class="panel" style="background:#f8fafc;">
       <div class="panel-header" style="margin-bottom:0;">
@@ -310,6 +519,8 @@
         </div>
       </div>
     </div>
+
+    <!-- Danh sách các điểm suy hao -->
     <div class="panel">
       <div class="panel-header">
         <h3 class="panel-title">Danh sách các điểm có giá trị suy hao trên tuyến (ODF & Mx1 → Mxn)</h3>
@@ -331,6 +542,7 @@
     </div>
   </div>
 
+  <!-- VIEW 3: THỐNG KÊ CÁC ĐIỂM SUY HAO TRÊN TẤT CẢ CÁC TUYẾN CÁP -->
   <div id="viewAllReport" class="hidden">
     <div class="panel" style="background:#f8fafc;">
       <div class="panel-header" style="margin-bottom:8px;">
@@ -348,6 +560,7 @@
         <button class="btn-outline btn-sm" onclick="resetAllReportFilters()">Xóa lọc</button>
       </div>
     </div>
+
     <div class="panel">
       <div class="panel-header">
         <h3 class="panel-title">Danh sách tổng hợp điểm suy hao liên tuyến</h3>
@@ -403,7 +616,7 @@
   </div>
 </div>
 
-<!-- MODAL ĐĂNG NHẬP TRẠM -->
+<!-- MODAL ĐĂNG NHẬP TRẠM (FIREBASE AUTH) -->
 <div class="modal-backdrop" id="authModal">
   <div class="modal" style="max-width:420px;">
     <h3 id="authModalTitle">Đăng nhập tài khoản Trạm / Điều hành</h3>
@@ -418,9 +631,9 @@
       </div>
       <div class="form-group full">
         <div class="preview-box" style="font-weight:500; line-height:1.5;">
-          • <b>Admin</b>: Toàn quyền (thêm/sửa/xóa tuyến cáp, chèn/sửa/xóa măng xông, sửa ODF).<br>
-          • <b>Operator</b>: Được chèn mới, sửa thông số tuyến, sửa ODF & măng xông; không được xóa.<br>
-          • <b>Viewer / Chỉ xem</b>: Bấm vào ODF/Mx để xem thông số nhưng không thể chỉnh sửa.
+          • <b>Admin</b> (email chứa <code>admin</code> hoặc gán <code>role: "admin"</code> trong <code>user_roles</code>): Toàn quyền (thêm/sửa/xóa tuyến cáp, chèn/sửa/xóa măng xông).<br>
+          • <b>Operator</b> (gán <code>role: "operator"</code> hoặc tài khoản trạm mặc định): Được chèn mới, sửa thông số tuyến & măng xông; <b>không được xóa</b> tuyến cáp hay măng xông.<br>
+          • <b>Viewer / Chỉ xem</b> (email chứa <code>viewer</code> / <code>view</code> / <code>xem</code> hoặc gán <code>role: "viewer"</code>): Chỉ xem dữ liệu và xuất báo cáo, <b>không được</b> thêm/sửa/xóa tuyến hay chèn măng xông.
         </div>
       </div>
     </div>
@@ -451,14 +664,20 @@
       <div class="form-group" id="rFiberCountGroup">
         <label>Dung lượng tuyến cáp (Số lượng sợi) *</label>
         <select id="rFiberCount" onchange="updateOdfPreview()">
-          <option value="8">8 sợi</option><option value="16">16 sợi</option><option value="20">20 sợi</option>
-          <option value="24" selected>24 sợi</option><option value="36">36 sợi</option><option value="48">48 sợi</option>
-          <option value="72">72 sợi</option><option value="96">96 sợi</option><option value="144">144 sợi</option>
+          <option value="8">8 sợi</option>
+          <option value="16">16 sợi</option>
+          <option value="20">20 sợi</option>
+          <option value="24" selected>24 sợi</option>
+          <option value="36">36 sợi</option>
+          <option value="48">48 sợi</option>
+          <option value="72">72 sợi</option>
+          <option value="96">96 sợi</option>
+          <option value="144">144 sợi</option>
         </select>
       </div>
       <div class="form-group" id="rOdfDefaultGroup">
         <label>Tên / Ký hiệu ODF *</label>
-        <input type="text" id="rOdfDefault" value="ODF01" oninput="updateOdfPreview()" />
+        <input type="text" id="rOdfDefault" value="ODF01" placeholder="VD: ODF01-1A" oninput="updateOdfPreview()" />
       </div>
       <div class="form-group" id="rOdfStartGroup">
         <label>Vị trí sợi bắt đầu trên ODF *</label>
@@ -475,7 +694,7 @@
   </div>
 </div>
 
-<!-- MODAL THÊM / SỬA / XEM MĂNG XÔNG -->
+<!-- MODAL THÊM / SỬA MĂNG XÔNG -->
 <div class="modal-backdrop" id="mxModal">
   <div class="modal">
     <h3 id="mxModalTitle">Chèn Măng xông mới trên tuyến</h3>
@@ -505,12 +724,8 @@
         <input type="text" id="mxAddress" placeholder="VD: Cột 45 Quốc lộ 1A, Gia Lâm" />
       </div>
       <div class="form-group">
-        <label>Khoảng cách từ điểm xuất phát (km) *</label>
-        <input type="number" id="mxDistance" value="0.15" min="0" step="any" required oninput="onMxStartDistInput()" />
-      </div>
-      <div class="form-group">
-        <label>Khoảng cách đến điểm đích (km) *</label>
-        <input type="number" id="mxDistanceToEnd" value="" min="0" step="any" required placeholder="VD: 4.38" oninput="onMxEndDistInput()" />
+        <label>Khoảng cách (km) *</label>
+        <input type="number" id="mxDistance" value="0.15" min="0" step="any" required oninput="updateMxPreviewCode()" />
       </div>
       <div class="form-group">
         <label>Suy hao</label>
@@ -518,7 +733,7 @@
       </div>
       <div class="form-group">
         <label>Độ dài cáp chèn thêm (+) / bớt đi (-) (m) *</label>
-        <input type="number" id="mxAddedLen" value="0" step="any" required />
+        <input type="number" id="mxAddedLen" value="0" step="any" required placeholder="Bắt buộc nhập (VD: 0, +30 hoặc -15)" />
       </div>
       <div class="form-group">
         <label>Thời gian đo kiểm</label>
@@ -526,21 +741,21 @@
       </div>
       <div class="form-group">
         <label>Chi tiết hàn nối</label>
-        <input type="text" id="mxSpliceDetail" />
+        <input type="text" id="mxSpliceDetail" placeholder="VD: Hàn thẳng sợi 1-12, rẽ nhánh sợi 13-24 sang hướng B" />
       </div>
     </div>
     <div class="modal-footer">
       <button class="btn-danger hidden" id="mxDeleteBtn" onclick="deleteEditingMx()" style="margin-right:auto;">Xóa măng xông</button>
-      <button class="btn-outline" onclick="closeModal('mxModal')">Đóng</button>
+      <button class="btn-outline" onclick="closeModal('mxModal')">Hủy</button>
       <button class="btn-warning" id="mxSaveBtn" onclick="saveMx()">Lưu măng xông</button>
     </div>
   </div>
 </div>
 
-<!-- MODAL XEM / SỬA ODF ĐẦU TUYẾN -->
+<!-- MODAL SỬA THÔNG TIN HÀNG ODF ĐẦU TUYẾN -->
 <div class="modal-backdrop" id="odfRowModal">
   <div class="modal">
-    <h3 id="odfModalTitle">Cập nhật thông tin ODF đầu tuyến</h3>
+    <h3>Cập nhật thông tin ODF đầu tuyến</h3>
     <div class="form-grid">
       <div class="form-group">
         <label>Ký hiệu</label>
@@ -548,7 +763,7 @@
       </div>
       <div class="form-group">
         <label>Phân loại</label>
-        <input type="text" id="odfRowType" />
+        <input type="text" id="odfRowType" placeholder="VD: Điểm đầu tuyến / ODF gốc" />
       </div>
       <div class="form-group">
         <label>Ngày/tháng/năm</label>
@@ -556,11 +771,11 @@
       </div>
       <div class="form-group">
         <label>Tọa độ GPS</label>
-        <input type="text" id="odfRowGps" />
+        <input type="text" id="odfRowGps" placeholder="VD: 21.024100, 105.840500" />
       </div>
       <div class="form-group full">
         <label>Địa chỉ lắp đặt *</label>
-        <input type="text" id="odfRowAddress" />
+        <input type="text" id="odfRowAddress" placeholder="VD: Phòng truyền dẫn Trạm Hà Nội - Giá ODF01" />
       </div>
       <div class="form-group">
         <label>Khoảng cách (km)</label>
@@ -568,7 +783,7 @@
       </div>
       <div class="form-group">
         <label>Suy hao</label>
-        <input type="text" id="odfRowAttenuation" />
+        <input type="text" id="odfRowAttenuation" placeholder="VD: 0.25 dB (Connector)" />
       </div>
       <div class="form-group">
         <label>Thời gian đo kiểm</label>
@@ -576,7 +791,7 @@
       </div>
       <div class="form-group">
         <label>Chi tiết hàn nối</label>
-        <input type="text" id="odfRowSpliceDetail" />
+        <input type="text" id="odfRowSpliceDetail" placeholder="VD: Hàn pigtail ODF01-1A (sợi 1-24)" />
       </div>
       <div class="form-group full">
         <label>Dài thêm / bớt (m)</label>
@@ -584,18 +799,25 @@
       </div>
     </div>
     <div class="modal-footer">
-      <button class="btn-outline" onclick="closeModal('odfRowModal')">Đóng</button>
+      <button class="btn-outline" onclick="closeModal('odfRowModal')">Hủy</button>
       <button class="btn-primary" id="odfSaveBtn" onclick="saveOdfRow()">Lưu thông tin ODF</button>
     </div>
   </div>
 </div>
 
-<!-- MODAL NHẬP EXCEL -->
+<!-- MODAL NHẬP DỮ LIỆU TỪ FILE EXCEL (.XLSX / .XLS) -->
 <div class="modal-backdrop" id="excelImportModal">
   <div class="modal" style="max-width:600px;">
     <h3>Nhập dữ liệu tuyến cáp & măng xông từ file Excel</h3>
     <div class="form-grid">
       <div class="form-group full">
+        <div class="preview-box" style="font-weight:500; line-height:1.5;">
+          • Hỗ trợ file <b>.xlsx / .xls</b> (mỗi Sheet tương ứng 01 tuyến cáp, hoặc sử dụng file chuẩn xuất từ nút <b>Xuất Excel (.xlsx)</b>).<br>
+          • Các cột dữ liệu nhận diện tự động: <code>Ký hiệu</code> (<b>ODF</b> cho điểm đầu tuyến, <b>Mx...</b> cho măng xông), <code>Phân loại</code> (gốc/phát sinh/ảo), <code>Ngày/tháng/năm</code>, <code>Địa chỉ lắp đặt</code>, <code>GPS</code>, <code>Khoảng cách (km)</code>, <code>Chi tiết hàn nối</code>, <code>Suy hao</code>, <code>Dài thêm / bớt (m)</code>.
+        </div>
+      </div>
+      <div class="form-group full">
+        <label>Chế độ nhập dữ liệu *</label>
         <select id="excelImportMode">
           <option value="current_replace">Ghi đè danh sách ODF & Măng xông vào tuyến đang chọn (Lấy Sheet đầu tiên)</option>
           <option value="current_append">Bổ sung thêm măng xông từ Excel vào tuyến đang chọn (Lấy Sheet đầu tiên)</option>
@@ -603,6 +825,7 @@
         </select>
       </div>
       <div class="form-group full">
+        <label>Chọn file Excel (.xlsx, .xls) *</label>
         <input type="file" id="excelFileInput" accept=".xlsx,.xls" />
       </div>
     </div>
@@ -616,7 +839,10 @@
 
 <div class="toast" id="toastBox"></div>
 
+<!-- SheetJS (XLSX) để đọc & xuất file Excel .xlsx trực tiếp trên trình duyệt -->
 <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
+
+<!-- Firebase SDK (Compat v10 chạy trực tiếp trên GitHub Pages) -->
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
@@ -626,6 +852,7 @@
   const FB_CONFIG_KEY = "vnpt_fiber_firebase_config_v1";
   const COLLECTION_ROUTES = "fiber_cable_routes";
 
+  // Cấu hình mặc định của dự án quanlysoiquang
   const DEFAULT_FIREBASE_CONFIG = {
     apiKey: "AIzaSyChtMpnAr_6Xr5JIyFzYNErv8UmKK306oc",
     authDomain: "quanlysoiquang.firebaseapp.com",
@@ -637,163 +864,683 @@
     measurementId: "G-05ZYPVFNY7"
   };
 
-  let appData = { activeRouteId: null, routes: [] };
+  let appData = {
+    activeRouteId: null,
+    routes: []
+  };
   let editingRouteId = null;
   let editingMxId = null;
-  let fbApp = null, fbAuth = null, fbDb = null, unsubscribeRoutes = null;
-  let isCloudConnected = false, currentUser = null, currentUserRole = "admin";
+
+  // Trạng thái Firebase
+  let fbApp = null;
+  let fbAuth = null;
+  let fbDb = null;
+  let unsubscribeRoutes = null;
+  let isCloudConnected = false;
+  let currentUser = null;
+  let currentUserRole = "admin";
   let fbSettings = { config: DEFAULT_FIREBASE_CONFIG, requireAuth: false };
 
-  function isViewerRole() { return currentUserRole === "viewer" || currentUserRole === "readonly"; }
-  function isAdminRole() { return currentUserRole === "admin"; }
-  function canEditOdfOrMx() { return currentUserRole === "admin" || currentUserRole === "operator"; }
+  function showToast(msg) {
+    const el = document.getElementById("toastBox");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(el._timer);
+    el._timer = setTimeout(() => el.classList.remove("show"), 3200);
+  }
 
-  function setModalReadOnly(modalId, readOnly, saveBtnId) {
-    const modal = document.getElementById(modalId);
-    if (!modal) return;
-    modal.querySelectorAll("input, select, textarea").forEach(el => {
-      if (el.id === "mxPreviewCode" || el.hasAttribute("data-always-readonly")) return;
-      if (el.tagName === "SELECT" || el.type === "checkbox" || el.type === "date" || el.type === "datetime-local") {
-        el.disabled = readOnly;
-      } else {
-        el.readOnly = readOnly;
-      }
+  function formatKm(val) {
+    const num = Number(val) || 0;
+    return Number(num.toFixed(4)).toLocaleString("vi-VN", { maximumFractionDigits: 4 });
+  }
+
+  function formatSignedMeters(val) {
+    const num = Number(val) || 0;
+    const absStr = Math.abs(num).toLocaleString("vi-VN", { maximumFractionDigits: 4 });
+    if (num > 0) return `+${absStr}`;
+    if (num < 0) return `-${absStr}`;
+    return "0";
+  }
+
+  function getDeltaColor(val) {
+    const num = Number(val) || 0;
+    if (num > 0) return "#b45309";
+    if (num < 0) return "#0369a1";
+    return "var(--muted)";
+  }
+
+  function normalizeManholes(route) {
+    if (!route || !Array.isArray(route.manholes)) return;
+    route.manholes.sort((a, b) => (Number(a.distance) || 0) - (Number(b.distance) || 0));
+    route.manholes.forEach((mx, index) => {
+      mx.name = `Mx${index + 1}`;
     });
-    if (saveBtnId) {
-      const saveBtn = document.getElementById(saveBtnId);
-      if (saveBtn) saveBtn.classList.toggle("hidden", readOnly);
-    }
-    let notice = modal.querySelector(".readonly-notice");
-    if (readOnly) {
-      if (!notice) {
-        notice = document.createElement("div");
-        notice.className = "readonly-notice preview-box";
-        notice.style.marginBottom = "10px";
-        notice.style.background = "#fef3c7";
-        notice.style.borderColor = "#f59e0b";
-        notice.style.color = "#92400e";
-        notice.textContent = "Chế độ Chỉ xem (Viewer): Bạn chỉ có thể xem thông số, không thể chỉnh sửa hoặc lưu thay đổi.";
-        const h3 = modal.querySelector("h3");
-        if (h3) h3.insertAdjacentElement("afterend", notice);
+  }
+
+  function formatOdfPort(odfBase, portNumber) {
+    const cleanBase = (odfBase || "ODF01").trim().replace(/-+$/, "");
+    const padLen = portNumber >= 100 ? 3 : 2;
+    return `${cleanBase}-${String(portNumber).padStart(padLen, "0")}`;
+  }
+
+  function getSampleData() {
+    const routeId = "route_hni_gl_01";
+    const initLen = 4500;
+    const addedLen = 30;
+    const totalLen = initLen + addedLen;
+
+    const fibers = [];
+    for (let i = 1; i <= 12; i++) {
+      let status = "Trống";
+      let channel = "";
+      let measured = totalLen;
+      let spliceInfo = "Hàn thông suốt";
+      let note = "";
+
+      if (i <= 4) {
+        status = "Đang sử dụng";
+        channel = `CLL-HNI-BNH-0${i}`;
+      } else if (i === 5) {
+        status = "Đang sử dụng";
+        channel = "METRONET-VIP-09";
+        note = "Đang có suy hao tại 2800m";
+      } else if (i === 8) {
+        status = "Trống";
+        measured = 2800;
+        spliceInfo = "Đứt tại 2800m chưa hàn";
+        note = "Chờ xử lý";
       }
-    } else if (notice) {
-      notice.remove();
+
+      fibers.push({
+        id: "f_" + i,
+        index: i,
+        status,
+        channel,
+        odf: `ODF01-1A-${String(i).padStart(2, "0")}`,
+        mxNotes: {},
+        measuredLen: measured,
+        spliceInfo,
+        note
+      });
+    }
+
+    const route = {
+      id: routeId,
+      name: "TUYEN-HNI-GL-01 (12FO)",
+      initLen: 4500,
+      managedInitLen: 4500,
+      odfNode: {
+        name: "ODF",
+        type: "Điểm đầu tuyến",
+        date: "2026-01-15",
+        address: "ODF01-1A (Phòng máy Trạm đầu)",
+        gps: "21.024100, 105.840500",
+        distance: 0,
+        spliceDetail: "Hàn pigtail 12 sợi tại ODF01-1A",
+        attenuation: "0.20 dB",
+        addedLen: 0
+      },
+      manholes: [
+        {
+          id: "mx_1",
+          name: "Mx1",
+          type: "gốc",
+          date: "2026-01-15",
+          address: "Hầm cáp trước cửa trạm",
+          gps: "21.024500, 105.841200",
+          distance: 85,
+          spliceDetail: "Hàn thẳng thông suốt 12 sợi",
+          attenuation: "0.05 dB",
+          addedLen: 0
+        },
+        {
+          id: "mx_2",
+          name: "Mx2",
+          type: "ảo",
+          date: "2026-05-10",
+          address: "Cột 04 đầu ngõ",
+          gps: "21.025120, 105.842310",
+          distance: 100,
+          spliceDetail: "Điểm ảo đối chiếu rẽ nhánh 9-12",
+          attenuation: "0.08 dB",
+          addedLen: 0
+        },
+        {
+          id: "mx_3",
+          name: "Mx3",
+          type: "phát sinh",
+          date: "2026-11-20",
+          address: "Cột 12 đường Nguyễn Đức Thuận",
+          gps: "21.026840, 105.845900",
+          distance: 250,
+          spliceDetail: "Hàn nối đoạn cáp chèn thêm 30m (12 sợi)",
+          attenuation: "0.12 dB",
+          addedLen: 30
+        }
+      ],
+      attenuations: [
+        {
+          id: "sh_1",
+          name: "SH-01 (Mối hàn)",
+          fibers: "5",
+          distance: 2800,
+          db: 2.1,
+          status: "Tồn tại",
+          note: "Suy hao tăng cao cần hàn lại"
+        },
+        {
+          id: "sh_2",
+          name: "SH-02 (Uốn cong)",
+          fibers: "Tất cả",
+          distance: 950,
+          db: 1.5,
+          status: "Đã xử lý",
+          note: "Đã nắn lại vòng dự phòng trên cột"
+        }
+      ],
+      fibers
+    };
+
+    normalizeManholes(route);
+
+    return {
+      activeRouteId: routeId,
+      routes: [route]
+    };
+  }
+
+  function loadLocalData() {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      try {
+        appData = JSON.parse(raw);
+      } catch (e) {
+        appData = getSampleData();
+      }
+    } else {
+      appData = getSampleData();
+    }
+    if (!appData.routes || !appData.routes.length) {
+      appData = getSampleData();
+    }
+    appData.routes.forEach(r => {
+      normalizeManholes(r);
+      r.fibers.forEach(f => {
+        if (!f.mxNotes || typeof f.mxNotes !== "object") f.mxNotes = {};
+      });
+    });
+    if (!appData.routes.some(r => r.id === appData.activeRouteId)) {
+      appData.activeRouteId = appData.routes[0].id;
     }
   }
 
-  function openEditOdfRowModal() {
-    const readOnly = isViewerRole();
-    if (!readOnly && fbSettings.requireAuth && !currentUser) {
+  function saveLocalOnly() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+  }
+
+  function isViewerRole() {
+    return currentUserRole === "viewer" || currentUserRole === "readonly";
+  }
+
+  function isAdminRole() {
+    return currentUserRole === "admin";
+  }
+
+  function canEditData() {
+    if (fbSettings.requireAuth && !currentUser) {
       showToast("Vui lòng đăng nhập tài khoản Trạm để thao tác dữ liệu!");
       openAuthModal();
-      return;
+      return false;
     }
-    const route = getActiveRoute();
-    const odfNode = getOdfNode(route);
-    document.getElementById("odfModalTitle").textContent = readOnly
-      ? "Thông số ODF đầu tuyến - Chỉ xem"
-      : "Cập nhật thông tin ODF đầu tuyến";
-    document.getElementById("odfRowType").value = odfNode.type || "Điểm đầu tuyến";
-    document.getElementById("odfRowDate").value = odfNode.date || getTodayInputValue();
-    document.getElementById("odfRowAddress").value = odfNode.address || "";
-    document.getElementById("odfRowGps").value = odfNode.gps || "";
-    document.getElementById("odfRowDistance").value = Number(odfNode.distance) || 0;
-    document.getElementById("odfRowAddedLen").value = Number(odfNode.addedLen) || 0;
-    document.getElementById("odfRowSpliceDetail").value = odfNode.spliceDetail || "";
-    document.getElementById("odfRowAttenuation").value = odfNode.attenuation || "";
-    document.getElementById("odfRowTestTime").value = odfNode.testTime || "";
-    setModalReadOnly("odfRowModal", readOnly, "odfSaveBtn");
-    document.getElementById("odfRowModal").classList.add("open");
+    if (isViewerRole()) {
+      showToast("Tài khoản Chỉ xem (Viewer) không có quyền chỉnh sửa hoặc chèn dữ liệu!");
+      return false;
+    }
+    return true;
   }
 
-  function saveOdfRow() {
-    if (!canEditOdfOrMx()) {
-      showToast("Tài khoản Chỉ xem (Viewer) không có quyền sửa thông tin ODF!");
+  function canWriteCloud() {
+    if (!isCloudConnected || !fbDb) return false;
+    return canEditData();
+  }
+
+  async function syncRouteToFirestore(route) {
+    saveLocalOnly();
+    if (!isCloudConnected || !fbDb) return;
+    if (!canWriteCloud()) return;
+
+    try {
+      const payload = JSON.parse(JSON.stringify(route));
+      payload.updatedAt = new Date().toISOString();
+      payload.updatedBy = currentUser ? currentUser.email : "Trạm (Mở)";
+      await fbDb.collection(COLLECTION_ROUTES).doc(route.id).set(payload);
+      document.getElementById("lastSyncText").textContent =
+        `• Đã lưu Cloud lúc ${new Date().toLocaleTimeString("vi-VN")}`;
+    } catch (err) {
+      console.error("Lỗi đồng bộ Firestore:", err);
+      showToast("Lỗi ghi Cloud (kiểm tra Firestore Rules): " + err.message);
+    }
+  }
+
+  async function pushLocalToFirestore() {
+    if (!isCloudConnected || !fbDb) {
+      alert("Chưa kết nối Firebase!");
       return;
     }
-    if (!canEditData()) return;
-    const address = document.getElementById("odfRowAddress").value.trim();
-    if (!address) { alert("Vui lòng nhập địa chỉ lắp đặt ODF!"); return; }
-    const route = getActiveRoute();
-    const oldTotal = calcRouteLengths(route).routeTotal;
-    const odfNode = getOdfNode(route);
-    odfNode.name = "ODF";
-    odfNode.type = document.getElementById("odfRowType").value.trim() || "Điểm đầu tuyến";
-    odfNode.date = document.getElementById("odfRowDate").value || getTodayInputValue();
-    odfNode.address = address;
-    odfNode.gps = document.getElementById("odfRowGps").value.trim();
-    odfNode.distance = Number(document.getElementById("odfRowDistance").value) || 0;
-    odfNode.addedLen = Number(document.getElementById("odfRowAddedLen").value) || 0;
-    odfNode.spliceDetail = document.getElementById("odfRowSpliceDetail").value.trim();
-    odfNode.attenuation = document.getElementById("odfRowAttenuation").value.trim();
-    odfNode.testTime = document.getElementById("odfRowTestTime").value || "";
+    if (!canWriteCloud()) return;
 
-    const newTotal = calcRouteLengths(route).routeTotal;
-    if (Array.isArray(route.fibers)) {
-      route.fibers.forEach(f => { if (Number(f.measuredLen) === oldTotal) f.measuredLen = newTotal; });
+    try {
+      const batch = fbDb.batch();
+      appData.routes.forEach(route => {
+        normalizeManholes(route);
+        const payload = JSON.parse(JSON.stringify(route));
+        payload.updatedAt = new Date().toISOString();
+        payload.updatedBy = currentUser ? currentUser.email : "Đồng bộ thủ công";
+        const docRef = fbDb.collection(COLLECTION_ROUTES).doc(route.id);
+        batch.set(docRef, payload);
+      });
+      await batch.commit();
+      showToast(`Đã đẩy ${appData.routes.length} tuyến cáp lên Firebase Firestore!`);
+    } catch (err) {
+      alert("Lỗi đẩy dữ liệu lên Cloud: " + err.message);
     }
-    syncRouteToFirestore(route);
-    closeModal("odfRowModal");
+  }
+
+  // Tự động khởi tạo Firebase từ localStorage hoặc cấu hình mặc định quanlysoiquang
+  function initFirebase() {
+    const rawCfg = localStorage.getItem(FB_CONFIG_KEY);
+    if (rawCfg) {
+      try {
+        const parsed = JSON.parse(rawCfg);
+        if (parsed && parsed.config && parsed.config.projectId) {
+          fbSettings = parsed;
+        }
+      } catch (_) {}
+    }
+    connectFirebase(fbSettings.config, fbSettings.requireAuth);
+  }
+
+  function connectFirebase(config, requireAuth) {
+    try {
+      if (unsubscribeRoutes) {
+        unsubscribeRoutes();
+        unsubscribeRoutes = null;
+      }
+      if (!firebase.apps.length) {
+        fbApp = firebase.initializeApp(config);
+      } else {
+        fbApp = firebase.app();
+      }
+      fbAuth = firebase.auth();
+      fbDb = firebase.firestore();
+      isCloudConnected = true;
+
+      fbAuth.onAuthStateChanged(async user => {
+        currentUser = user;
+        if (user) {
+          const lowerEmail = user.email.toLowerCase();
+          if (lowerEmail.includes("admin")) {
+            currentUserRole = "admin";
+          } else if (lowerEmail.includes("viewer") || lowerEmail.includes("view") || lowerEmail.includes("xem")) {
+            currentUserRole = "viewer";
+          } else {
+            currentUserRole = "operator";
+          }
+          try {
+            const roleDoc = await fbDb.collection("user_roles").doc(user.email).get();
+            if (roleDoc.exists && roleDoc.data().role) {
+              const docRole = String(roleDoc.data().role).trim().toLowerCase();
+              if (["admin", "operator", "viewer", "readonly"].includes(docRole)) {
+                currentUserRole = docRole === "readonly" ? "viewer" : docRole;
+              }
+            }
+          } catch (_) {}
+        } else {
+          currentUserRole = requireAuth ? "viewer" : "admin";
+        }
+        updateCloudUI();
+        renderAll();
+      });
+
+      unsubscribeRoutes = fbDb.collection(COLLECTION_ROUTES).onSnapshot(
+        snapshot => {
+          if (snapshot.empty) {
+            updateCloudUI();
+            return;
+          }
+          const cloudRoutes = [];
+          snapshot.forEach(doc => {
+            const data = doc.data();
+            data.id = doc.id;
+            normalizeManholes(data);
+            if (!Array.isArray(data.attenuations)) data.attenuations = [];
+            if (!Array.isArray(data.fibers)) data.fibers = [];
+            data.fibers.forEach(f => {
+              if (!f.mxNotes || typeof f.mxNotes !== "object") f.mxNotes = {};
+            });
+            cloudRoutes.push(data);
+          });
+
+          cloudRoutes.sort((a, b) => String(a.name).localeCompare(String(b.name)));
+          appData.routes = cloudRoutes;
+          if (!appData.routes.some(r => r.id === appData.activeRouteId)) {
+            appData.activeRouteId = appData.routes[0].id;
+          }
+          saveLocalOnly();
+          document.getElementById("lastSyncText").textContent =
+            `• Đồng bộ thời gian thực: ${new Date().toLocaleTimeString("vi-VN")}`;
+          renderAll();
+        },
+        err => {
+          console.error("Firestore onSnapshot error:", err);
+          document.getElementById("cloudDot").className = "dot dot-error";
+          document.getElementById("cloudStatusText").textContent =
+            `Lỗi Firestore (${config.projectId}): ${err.message}`;
+        }
+      );
+
+      updateCloudUI();
+    } catch (err) {
+      isCloudConnected = false;
+      console.error("Lỗi khởi tạo Firebase:", err);
+      updateCloudUI();
+    }
+  }
+
+  function updateCloudUI() {
+    const dot = document.getElementById("cloudDot");
+    const statusText = document.getElementById("cloudStatusText");
+    const roleBadge = document.getElementById("userRoleBadge");
+    const btnPush = document.getElementById("btnPushCloud");
+    const btnAuth = document.getElementById("btnAuthAction");
+    const btnDelRoute = document.getElementById("btnDeleteRoute");
+
+    const roleLabelMap = {
+      admin: "ADMIN (Toàn quyền)",
+      operator: "OPERATOR (Trạm nhập liệu)",
+      viewer: "VIEWER (Chỉ xem)",
+      readonly: "VIEWER (Chỉ xem)"
+    };
+
+    if (isCloudConnected && fbSettings.config) {
+      dot.className = "dot dot-online";
+      statusText.textContent = `Đã kết nối Firebase (${fbSettings.config.projectId})`;
+      btnPush.style.display = isViewerRole() ? "none" : "inline-flex";
+
+      if (currentUser) {
+        roleBadge.textContent = `${currentUser.email} • Quyền: ${roleLabelMap[currentUserRole] || currentUserRole.toUpperCase()}`;
+        btnAuth.textContent = "Đăng xuất";
+        btnAuth.onclick = logoutUser;
+      } else {
+        roleBadge.textContent = fbSettings.requireAuth ? "Chưa đăng nhập • Quyền: VIEWER (Chỉ xem)" : "Truy cập mở • Quyền: Admin";
+        btnAuth.textContent = "Đăng nhập Trạm";
+        btnAuth.onclick = openAuthModal;
+      }
+    } else {
+      dot.className = "dot dot-local";
+      statusText.textContent = "Chế độ cục bộ (LocalStorage)";
+      roleBadge.textContent = "Quyền: Admin (Cục bộ)";
+      btnPush.style.display = "none";
+      btnAuth.textContent = "Đăng nhập Trạm";
+      btnAuth.onclick = openAuthModal;
+    }
+
+    const canWrite = !isViewerRole();
+    const canDelete = isAdminRole();
+
+    const btnAddRoute = document.getElementById("btnAddRoute");
+    const btnEditRoute = document.getElementById("btnEditRoute");
+    const btnAddMx = document.getElementById("btnAddMx");
+    const btnImportExcel = document.getElementById("btnImportExcel");
+    const btnImportJson = document.getElementById("btnImportJson");
+
+    if (btnAddRoute) {
+      btnAddRoute.disabled = !canWrite;
+      btnAddRoute.title = !canWrite ? "Tài khoản Chỉ xem không được thêm tuyến cáp" : "";
+    }
+    if (btnEditRoute) {
+      btnEditRoute.disabled = !canWrite;
+      btnEditRoute.title = !canWrite ? "Tài khoản Chỉ xem không được sửa thông số tuyến" : "";
+    }
+    if (btnAddMx) {
+      btnAddMx.disabled = !canWrite;
+      btnAddMx.title = !canWrite ? "Tài khoản Chỉ xem không được chèn thêm măng xông" : "";
+    }
+    if (btnImportExcel) {
+      btnImportExcel.disabled = !canWrite;
+      btnImportExcel.title = !canWrite ? "Tài khoản Chỉ xem không được nhập dữ liệu Excel" : "";
+    }
+    if (btnImportJson) {
+      btnImportJson.disabled = !canWrite;
+      btnImportJson.title = !canWrite ? "Tài khoản Chỉ xem không được nạp dữ liệu JSON" : "";
+    }
+    if (btnDelRoute) {
+      btnDelRoute.disabled = !canDelete;
+      btnDelRoute.title = !canDelete ? "Chỉ tài khoản Admin mới có quyền xóa tuyến cáp" : "";
+    }
+  }
+
+  function openFirebaseConfigModal() {
+    document.getElementById("fbConfigInput").value = JSON.stringify(fbSettings.config, null, 2);
+    document.getElementById("fbRequireAuth").checked = !!fbSettings.requireAuth;
+    document.getElementById("firebaseConfigModal").classList.add("open");
+  }
+
+  function parseFirebaseConfigInput(rawText) {
+    let text = rawText.trim();
+    const firstBrace = text.indexOf("{");
+    const lastBrace = text.lastIndexOf("}");
+    if (firstBrace !== -1 && lastBrace !== -1 && lastBrace > firstBrace) {
+      text = text.slice(firstBrace, lastBrace + 1);
+    }
+    const jsonLike = text.replace(/([{,]\s*)([a-zA-Z0-9_]+)\s*:/g, '$1"$2":');
+    return JSON.parse(jsonLike);
+  }
+
+  function saveFirebaseConfig() {
+    const rawText = document.getElementById("fbConfigInput").value.trim();
+    const requireAuth = document.getElementById("fbRequireAuth").checked;
+    if (!rawText) {
+      alert("Vui lòng dán cấu hình firebaseConfig!");
+      return;
+    }
+    try {
+      const cfg = parseFirebaseConfigInput(rawText);
+      if (!cfg.apiKey || !cfg.projectId) {
+        alert("Cấu hình thiếu apiKey hoặc projectId!");
+        return;
+      }
+      fbSettings = { config: cfg, requireAuth };
+      localStorage.setItem(FB_CONFIG_KEY, JSON.stringify(fbSettings));
+      closeModal("firebaseConfigModal");
+      connectFirebase(cfg, requireAuth);
+      showToast("Đã cập nhật cấu hình Firebase!");
+    } catch (err) {
+      alert("Định dạng firebaseConfig chưa hợp lệ: " + err.message);
+    }
+  }
+
+  function resetToDefaultFirebase() {
+    localStorage.removeItem(FB_CONFIG_KEY);
+    fbSettings = { config: DEFAULT_FIREBASE_CONFIG, requireAuth: false };
+    document.getElementById("fbConfigInput").value = JSON.stringify(DEFAULT_FIREBASE_CONFIG, null, 2);
+    document.getElementById("fbRequireAuth").checked = false;
+    connectFirebase(DEFAULT_FIREBASE_CONFIG, false);
+    showToast("Đã khôi phục kết nối dự án quanlysoiquang!");
+  }
+
+  function openAuthModal() {
+    if (!isCloudConnected || !fbAuth) {
+      alert("Chưa khởi tạo được Firebase Auth.");
+      return;
+    }
+    document.getElementById("authEmail").value = "";
+    document.getElementById("authPassword").value = "";
+    document.getElementById("authModal").classList.add("open");
+  }
+
+  async function submitLogin() {
+    const email = document.getElementById("authEmail").value.trim();
+    const pass = document.getElementById("authPassword").value;
+    if (!email || !pass) {
+      alert("Vui lòng nhập đầy đủ Email và Mật khẩu!");
+      return;
+    }
+    try {
+      await fbAuth.signInWithEmailAndPassword(email, pass);
+      closeModal("authModal");
+      showToast("Đăng nhập thành công: " + email);
+    } catch (err) {
+      alert("Đăng nhập thất bại: " + err.message);
+    }
+  }
+
+  async function logoutUser() {
+    if (fbAuth) {
+      await fbAuth.signOut();
+      showToast("Đã đăng xuất.");
+    }
+  }
+
+  function getActiveRoute() {
+    return appData.routes.find(r => r.id === appData.activeRouteId);
+  }
+
+  function getOdfNode(route) {
+    if (!route.odfNode || typeof route.odfNode !== "object") {
+      const defaultOdfLabel = (route.fibers && route.fibers.length && route.fibers[0].odf)
+        ? route.fibers[0].odf.replace(/-\d+$/, "")
+        : "ODF01";
+      route.odfNode = {
+        name: "ODF",
+        type: "Điểm đầu tuyến",
+        address: defaultOdfLabel,
+        gps: "",
+        distance: 0,
+        addedLen: 0,
+        spliceDetail: "",
+        attenuation: ""
+      };
+    }
+    return route.odfNode;
+  }
+
+  function calcRouteLengths(route) {
+    const odfNode = getOdfNode(route);
+    const addedFromOdf = Number(odfNode.addedLen) || 0;
+    const addedFromNewMx = addedFromOdf + route.manholes.reduce((sum, mx) => {
+      return sum + (Number(mx.addedLen) || 0);
+    }, 0);
+    const managedTotal = (Number(route.managedInitLen) || 0) + addedFromNewMx;
+    const routeTotal = (Number(route.initLen) || 0) + addedFromNewMx;
+    return { addedFromNewMx, managedTotal, routeTotal };
+  }
+
+  function renderAll() {
+    const route = getActiveRoute();
+    if (!route) return;
+    normalizeManholes(route);
+    renderRouteTabs();
+    renderMetrics();
+    renderMxTable();
+    renderReports();
+    renderAllRoutesAttenuationReport();
+  }
+
+  function renderRouteTabs() {
+    const container = document.getElementById("routeTabs");
+    container.innerHTML = appData.routes.map(r => `
+      <button class="route-tab ${r.id === appData.activeRouteId ? "active" : ""}"
+              onclick="selectRoute('${r.id}')">
+        ${escapeHtml(r.name)}
+      </button>
+    `).join("");
+  }
+
+  function selectRoute(id) {
+    appData.activeRouteId = id;
+    saveLocalOnly();
     renderAll();
   }
 
-  function openMxModal() {
-    if (!canEditData()) return;
-    const route = getActiveRoute();
-    const totalKm = route ? getRouteTotalKm(route) : 0;
-    const defaultStart = 0.15;
-    const defaultEnd = totalKm > 0 ? Math.max(0, Number((totalKm - defaultStart).toFixed(4))) : 0;
-
-    editingMxId = null;
-    document.getElementById("mxDeleteBtn").classList.add("hidden");
-    document.getElementById("mxModalTitle").textContent = "Chèn Măng xông mới trên tuyến";
-    document.getElementById("mxSaveBtn").textContent = "Chèn măng xông";
-    document.getElementById("mxType").value = "phát sinh";
-    document.getElementById("mxDate").value = getTodayInputValue();
-    document.getElementById("mxGps").value = "";
-    document.getElementById("mxAddress").value = "";
-    document.getElementById("mxDistance").value = defaultStart;
-    document.getElementById("mxDistanceToEnd").value = defaultEnd;
-    document.getElementById("mxAddedLen").value = 0;
-    document.getElementById("mxSpliceDetail").value = "";
-    document.getElementById("mxAttenuation").value = "";
-    document.getElementById("mxTestTime").value = "";
-    setModalReadOnly("mxModal", false, "mxSaveBtn");
-    updateMxPreviewCode();
-    document.getElementById("mxModal").classList.add("open");
+  function formatDateDisplay(val) {
+    if (!val) return "";
+    const parts = String(val).trim().split("-");
+    if (parts.length === 3 && parts[0].length === 4) {
+      return `${parts[2]}/${parts[1]}/${parts[0]}`;
+    }
+    return String(val);
   }
 
-  function openEditMxModal(mxId) {
-    const readOnly = isViewerRole();
-    if (!readOnly && fbSettings.requireAuth && !currentUser) {
-      showToast("Vui lòng đăng nhập tài khoản Trạm để thao tác dữ liệu!");
-      openAuthModal();
-      return;
-    }
-    const route = getActiveRoute();
-    const mx = route.manholes.find(m => m.id === mxId);
-    if (!mx) return;
+  function getTodayInputValue() {
+    const now = new Date();
+    const y = now.getFullYear();
+    const m = String(now.getMonth() + 1).padStart(2, "0");
+    const d = String(now.getDate()).padStart(2, "0");
+    return `${y}-${m}-${d}`;
+  }
 
-    editingMxId = mx.id;
-    const delBtn = document.getElementById("mxDeleteBtn");
-    if (delBtn) delBtn.classList.toggle("hidden", readOnly || !isAdminRole());
-    document.getElementById("mxModalTitle").textContent = readOnly
-      ? `Thông số măng xông (${mx.name}) - Chỉ xem`
-      : `Cập nhật thông số măng xông (${mx.name})`;
-    document.getElementById("mxSaveBtn").textContent = "Cập nhật măng xông";
-    document.getElementById("mxType").value = normalizeMxTypeLabel(mx.type);
-    document.getElementById("mxDate").value = mx.date || getTodayInputValue();
-    document.getElementById("mxGps").value = mx.gps || "";
-    document.getElementById("mxAddress").value = mx.address;
-    document.getElementById("mxDistance").value = mx.distance;
-    document.getElementById("mxDistanceToEnd").value = getMxDistanceToEnd(route, mx);
-    document.getElementById("mxAddedLen").value = (mx.addedLen !== undefined && mx.addedLen !== null) ? mx.addedLen : 0;
-    document.getElementById("mxSpliceDetail").value = mx.spliceDetail || "";
-    document.getElementById("mxAttenuation").value = mx.attenuation !== undefined ? mx.attenuation : (mx.note || "");
-    document.getElementById("mxTestTime").value = mx.testTime || "";
-    setModalReadOnly("mxModal", readOnly, "mxSaveBtn");
-    updateMxPreviewCode();
-    document.getElementById("mxModal").classList.add("open");
+  function normalizeMxTypeLabel(rawType) {
+    const t = String(rawType || "").trim().toLowerCase();
+    if (t === "gốc" || t === "hiện hữu" || t === "hiện hữu ban đầu") return "gốc";
+    if (t === "ảo") return "ảo";
+    return "phát sinh";
+  }
+
+  function getMxTypeBadgeClass(typeLabel) {
+    if (typeLabel === "gốc") return "badge-active";
+    if (typeLabel === "ảo") return "badge-free";
+    return "badge-warn";
+  }
+
+  function renderMetrics() {
+    const route = getActiveRoute();
+    const { addedFromNewMx, managedTotal, routeTotal } = calcRouteLengths(route);
+    const gocCount = route.manholes.filter(m => normalizeMxTypeLabel(m.type) === "gốc").length;
+    const phatSinhCount = route.manholes.filter(m => normalizeMxTypeLabel(m.type) === "phát sinh").length;
+    const aoCount = route.manholes.filter(m => normalizeMxTypeLabel(m.type) === "ảo").length;
+
+    document.getElementById("metricsGrid").innerHTML = `
+      <div class="metric-card">
+        <div class="metric-label">Tổng chiều dài tuyến cáp</div>
+        <div class="metric-value">${formatKm(routeTotal)} km</div>
+        <div class="metric-sub">Khởi tạo: ${formatKm(route.initLen)} km | Biến thiên MX: <b style="color:${getDeltaColor(addedFromNewMx)}">${formatSignedMeters(addedFromNewMx)} m</b></div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Chiều dài Đài quản lý</div>
+        <div class="metric-value">${formatKm(managedTotal)} km</div>
+        <div class="metric-sub">Quản lý đầu: ${formatKm(route.managedInitLen)} km | Biến thiên MX: <b style="color:${getDeltaColor(addedFromNewMx)}">${formatSignedMeters(addedFromNewMx)} m</b></div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Tổng số Măng xông trên tuyến</div>
+        <div class="metric-value">${route.manholes.length} măng xông</div>
+        <div class="metric-sub">Gốc: <b>${gocCount}</b> | Phát sinh: <b style="color:var(--warning)">${phatSinhCount}</b> | Ảo: <b style="color:var(--success)">${aoCount}</b></div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Dung lượng tuyến cáp</div>
+        <div class="metric-value">${route.fibers ? route.fibers.length : 0} sợi</div>
+        <div class="metric-sub">Biến thiên chiều dài: <b style="color:${getDeltaColor(addedFromNewMx)}">${formatSignedMeters(addedFromNewMx)} m</b></div>
+      </div>
+    `;
+  }
+
+  function getRouteTotalKm(route) {
+    const { routeTotal } = calcRouteLengths(route);
+    // routeTotal can be in meters (e.g. 4530) or km if user entered km; check scale against manholes
+    const maxMxDist = route.manholes.reduce((m, x) => Math.max(m, Number(x.distance) || 0), 0);
+    if (routeTotal > 0 && maxMxDist > 0 && routeTotal / maxMxDist > 100) {
+      return Number((routeTotal / 1000).toFixed(4));
+    }
+    return routeTotal;
+  }
+
+  function getMxDistanceToEnd(route, mx) {
+    if (mx.distanceToEnd !== undefined && mx.distanceToEnd !== null && String(mx.distanceToEnd).trim() !== "") {
+      return Number(mx.distanceToEnd);
+    }
+    const totalKm = getRouteTotalKm(route);
+    const startKm = Number(mx.distance) || 0;
+    return Math.max(0, Number((totalKm - startKm).toFixed(4)));
   }
 
   function renderMxTable() {
@@ -842,241 +1589,1263 @@
     tbody.innerHTML = odfRowHtml + mxRowsHtml;
   }
 
-  /* Các hàm còn lại giữ nguyên từ index_4.html */
-  function showToast(msg) {
-    const el = document.getElementById("toastBox");
-    el.textContent = msg; el.classList.add("show");
-    clearTimeout(el._timer);
-    el._timer = setTimeout(() => el.classList.remove("show"), 3200);
-  }
-  function formatKm(val) { return Number((Number(val) || 0).toFixed(4)).toLocaleString("vi-VN", { maximumFractionDigits: 4 }); }
-  function formatSignedMeters(val) {
-    const num = Number(val) || 0;
-    const absStr = Math.abs(num).toLocaleString("vi-VN", { maximumFractionDigits: 4 });
-    return num > 0 ? `+${absStr}` : num < 0 ? `-${absStr}` : "0";
-  }
-  function getDeltaColor(val) { const n = Number(val) || 0; return n > 0 ? "#b45309" : n < 0 ? "#0369a1" : "var(--muted)"; }
-  function normalizeManholes(route) {
-    if (!route || !Array.isArray(route.manholes)) return;
-    route.manholes.sort((a, b) => (Number(a.distance) || 0) - (Number(b.distance) || 0));
-    route.manholes.forEach((mx, i) => { mx.name = `Mx${i + 1}`; });
-  }
-  function formatOdfPort(odfBase, portNumber) {
-    const cleanBase = (odfBase || "ODF01").trim().replace(/-+$/, "");
-    return `${cleanBase}-${String(portNumber).padStart(portNumber >= 100 ? 3 : 2, "0")}`;
-  }
-  function getSampleData() {
-    const routeId = "route_hni_gl_01";
-    const route = {
-      id: routeId, name: "TUYEN-HNI-GL-01 (12FO)", initLen: 4500, managedInitLen: 4500,
-      odfNode: { name: "ODF", type: "Điểm đầu tuyến", date: "2026-01-15", address: "ODF01-1A (Phòng máy Trạm đầu)", gps: "21.024100, 105.840500", distance: 0, spliceDetail: "Hàn pigtail 12 sợi tại ODF01-1A", attenuation: "0.20 dB", addedLen: 0 },
-      manholes: [
-        { id: "mx_1", name: "Mx1", type: "gốc", date: "2026-01-15", address: "Hầm cáp trước cửa trạm", gps: "21.024500, 105.841200", distance: 85, spliceDetail: "Hàn thẳng thông suốt 12 sợi", attenuation: "0.05 dB", addedLen: 0 },
-        { id: "mx_2", name: "Mx2", type: "ảo", date: "2026-05-10", address: "Cột 04 đầu ngõ", gps: "21.025120, 105.842310", distance: 100, spliceDetail: "Điểm ảo đối chiếu rẽ nhánh 9-12", attenuation: "0.08 dB", addedLen: 0 },
-        { id: "mx_3", name: "Mx3", type: "phát sinh", date: "2026-11-20", address: "Cột 12 đường Nguyễn Đức Thuận", gps: "21.026840, 105.845900", distance: 250, spliceDetail: "Hàn nối đoạn cáp chèn thêm 30m (12 sợi)", attenuation: "0.12 dB", addedLen: 30 }
-      ],
-      attenuations: [], fibers: []
-    };
-    normalizeManholes(route);
-    return { activeRouteId: routeId, routes: [route] };
-  }
-  function loadLocalData() {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    try { appData = raw ? JSON.parse(raw) : getSampleData(); } catch { appData = getSampleData(); }
-    if (!appData.routes?.length) appData = getSampleData();
-    appData.routes.forEach(r => { normalizeManholes(r); (r.fibers || []).forEach(f => { if (!f.mxNotes || typeof f.mxNotes !== "object") f.mxNotes = {}; }); });
-    if (!appData.routes.some(r => r.id === appData.activeRouteId)) appData.activeRouteId = appData.routes[0].id;
-  }
-  function saveLocalOnly() { localStorage.setItem(STORAGE_KEY, JSON.stringify(appData)); }
-  function canEditData() {
-    if (fbSettings.requireAuth && !currentUser) { showToast("Vui lòng đăng nhập tài khoản Trạm để thao tác dữ liệu!"); openAuthModal(); return false; }
-    if (isViewerRole()) { showToast("Tài khoản Chỉ xem (Viewer) không có quyền chỉnh sửa hoặc chèn dữ liệu!"); return false; }
-    return true;
-  }
-  function canWriteCloud() { return isCloudConnected && fbDb && canEditData(); }
-  async function syncRouteToFirestore(route) {
-    saveLocalOnly();
-    if (!canWriteCloud()) return;
-    try {
-      const payload = JSON.parse(JSON.stringify(route));
-      payload.updatedAt = new Date().toISOString();
-      payload.updatedBy = currentUser ? currentUser.email : "Trạm (Mở)";
-      await fbDb.collection(COLLECTION_ROUTES).doc(route.id).set(payload);
-      document.getElementById("lastSyncText").textContent = `• Đã lưu Cloud lúc ${new Date().toLocaleTimeString("vi-VN")}`;
-    } catch (err) { showToast("Lỗi ghi Cloud: " + err.message); }
-  }
-  async function pushLocalToFirestore() {
-    if (!canWriteCloud()) return;
-    const batch = fbDb.batch();
-    appData.routes.forEach(route => {
-      normalizeManholes(route);
-      const payload = JSON.parse(JSON.stringify(route));
-      payload.updatedAt = new Date().toISOString();
-      batch.set(fbDb.collection(COLLECTION_ROUTES).doc(route.id), payload);
-    });
-    await batch.commit();
-    showToast(`Đã đẩy ${appData.routes.length} tuyến cáp lên Firebase Firestore!`);
-  }
-  function initFirebase() {
-    const rawCfg = localStorage.getItem(FB_CONFIG_KEY);
-    if (rawCfg) { try { const parsed = JSON.parse(rawCfg); if (parsed?.config?.projectId) fbSettings = parsed; } catch {} }
-    connectFirebase(fbSettings.config, fbSettings.requireAuth);
-  }
-  function connectFirebase(config, requireAuth) {
-    try {
-      if (unsubscribeRoutes) { unsubscribeRoutes(); unsubscribeRoutes = null; }
-      fbApp = !firebase.apps.length ? firebase.initializeApp(config) : firebase.app();
-      fbAuth = firebase.auth(); fbDb = firebase.firestore(); isCloudConnected = true;
-      fbAuth.onAuthStateChanged(async user => {
-        currentUser = user;
-        if (user) {
-          const e = user.email.toLowerCase();
-          currentUserRole = e.includes("admin") ? "admin" : (e.includes("viewer") || e.includes("view") || e.includes("xem")) ? "viewer" : "operator";
-          try {
-            const doc = await fbDb.collection("user_roles").doc(user.email).get();
-            if (doc.exists && doc.data().role) {
-              const r = String(doc.data().role).trim().toLowerCase();
-              if (["admin", "operator", "viewer", "readonly"].includes(r)) currentUserRole = r === "readonly" ? "viewer" : r;
-            }
-          } catch {}
-        } else {
-          currentUserRole = requireAuth ? "viewer" : "admin";
-        }
-        updateCloudUI(); renderAll();
-      });
-      unsubscribeRoutes = fbDb.collection(COLLECTION_ROUTES).onSnapshot(snapshot => {
-        if (snapshot.empty) { updateCloudUI(); return; }
-        const cloudRoutes = [];
-        snapshot.forEach(doc => { const d = doc.data(); d.id = doc.id; normalizeManholes(d); cloudRoutes.push(d); });
-        cloudRoutes.sort((a, b) => String(a.name).localeCompare(String(b.name)));
-        appData.routes = cloudRoutes;
-        if (!appData.routes.some(r => r.id === appData.activeRouteId)) appData.activeRouteId = appData.routes[0].id;
-        saveLocalOnly(); renderAll();
-      });
-      updateCloudUI();
-    } catch { isCloudConnected = false; updateCloudUI(); }
-  }
-  function updateCloudUI() {
-    const dot = document.getElementById("cloudDot"), statusText = document.getElementById("cloudStatusText");
-    const roleBadge = document.getElementById("userRoleBadge"), btnPush = document.getElementById("btnPushCloud");
-    const btnAuth = document.getElementById("btnAuthAction"), btnDelRoute = document.getElementById("btnDeleteRoute");
-    const labels = { admin: "ADMIN (Toàn quyền)", operator: "OPERATOR (Trạm nhập liệu)", viewer: "VIEWER (Chỉ xem)" };
-    if (isCloudConnected) {
-      dot.className = "dot dot-online";
-      statusText.textContent = `Đã kết nối Firebase (${fbSettings.config.projectId})`;
-      btnPush.style.display = isViewerRole() ? "none" : "inline-flex";
-      if (currentUser) { roleBadge.textContent = `${currentUser.email} • Quyền: ${labels[currentUserRole] || currentUserRole}`; btnAuth.textContent = "Đăng xuất"; btnAuth.onclick = logoutUser; }
-      else { roleBadge.textContent = fbSettings.requireAuth ? "Chưa đăng nhập • Quyền: VIEWER" : "Truy cập mở • Quyền: Admin"; btnAuth.textContent = "Đăng nhập Trạm"; btnAuth.onclick = openAuthModal; }
-    } else { dot.className = "dot dot-local"; statusText.textContent = "Chế độ cục bộ (LocalStorage)"; }
-    const canWrite = !isViewerRole();
-    ["btnAddRoute", "btnEditRoute", "btnAddMx", "btnImportExcel", "btnImportJson"].forEach(id => { const el = document.getElementById(id); if (el) el.disabled = !canWrite; });
-    if (btnDelRoute) btnDelRoute.disabled = !isAdminRole();
-  }
-  function getActiveRoute() { return appData.routes.find(r => r.id === appData.activeRouteId); }
-  function getOdfNode(route) {
-    if (!route.odfNode || typeof route.odfNode !== "object") route.odfNode = { name: "ODF", type: "Điểm đầu tuyến", address: "ODF01", distance: 0, addedLen: 0 };
-    return route.odfNode;
-  }
-  function calcRouteLengths(route) {
-    const odfNode = getOdfNode(route);
-    const addedFromNewMx = (Number(odfNode.addedLen) || 0) + route.manholes.reduce((s, m) => s + (Number(m.addedLen) || 0), 0);
-    return { addedFromNewMx, managedTotal: (Number(route.managedInitLen) || 0) + addedFromNewMx, routeTotal: (Number(route.initLen) || 0) + addedFromNewMx };
-  }
-  function getRouteTotalKm(route) {
-    const { routeTotal } = calcRouteLengths(route);
-    const maxMx = route.manholes.reduce((m, x) => Math.max(m, Number(x.distance) || 0), 0);
-    return (routeTotal > 0 && maxMx > 0 && routeTotal / maxMx > 100) ? Number((routeTotal / 1000).toFixed(4)) : routeTotal;
-  }
-  function getMxDistanceToEnd(route, mx) {
-    if (mx.distanceToEnd !== undefined && mx.distanceToEnd !== null && String(mx.distanceToEnd).trim() !== "") return Number(mx.distanceToEnd);
-    return Math.max(0, Number((getRouteTotalKm(route) - (Number(mx.distance) || 0)).toFixed(4)));
-  }
-  function formatDateDisplay(v) { if (!v) return ""; const p = String(v).trim().split("-"); return (p.length === 3 && p[0].length === 4) ? `${p[2]}/${p[1]}/${p[0]}` : String(v); }
-  function getTodayInputValue() { return new Date().toISOString().slice(0, 10); }
-  function normalizeMxTypeLabel(t) { const s = String(t || "").trim().toLowerCase(); return s === "gốc" ? "gốc" : s === "ảo" ? "ảo" : "phát sinh"; }
-  function getMxTypeBadgeClass(t) { return t === "gốc" ? "badge-active" : t === "ảo" ? "badge-free" : "badge-warn"; }
-  function escapeHtml(s) { return String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
-  function closeModal(id) { document.getElementById(id).classList.remove("open"); }
-  function switchView(v) {
-    ["main", "report", "all_report"].forEach(k => {
-      document.getElementById("view" + (k === "main" ? "Main" : k === "report" ? "Report" : "AllReport")).classList.toggle("hidden", k !== v);
-      document.getElementById("tabBtn" + (k === "main" ? "Main" : k === "report" ? "Report" : "AllReport")).classList.toggle("active", k === v);
-    });
-    if (v === "report") renderReports();
-    if (v === "all_report") renderAllRoutesAttenuationReport();
-  }
-  function renderRouteTabs() {
-    document.getElementById("routeTabs").innerHTML = appData.routes.map(r =>
-      `<button class="route-tab ${r.id === appData.activeRouteId ? "active" : ""}" onclick="selectRoute('${r.id}')">${escapeHtml(r.name)}</button>`
-    ).join("");
-  }
-  function selectRoute(id) { appData.activeRouteId = id; saveLocalOnly(); renderAll(); }
-  function renderMetrics() {
+  function renderReports() {
     const route = getActiveRoute();
-    const { addedFromNewMx, managedTotal, routeTotal } = calcRouteLengths(route);
-    const goc = route.manholes.filter(m => normalizeMxTypeLabel(m.type) === "gốc").length;
-    const ps = route.manholes.filter(m => normalizeMxTypeLabel(m.type) === "phát sinh").length;
-    const ao = route.manholes.filter(m => normalizeMxTypeLabel(m.type) === "ảo").length;
-    document.getElementById("metricsGrid").innerHTML = `
-      <div class="metric-card"><div class="metric-label">Tổng chiều dài tuyến cáp</div><div class="metric-value">${formatKm(routeTotal)} km</div><div class="metric-sub">Khởi tạo: ${formatKm(route.initLen)} km | Biến thiên MX: <b>${formatSignedMeters(addedFromNewMx)} m</b></div></div>
-      <div class="metric-card"><div class="metric-label">Chiều dài Đài quản lý</div><div class="metric-value">${formatKm(managedTotal)} km</div><div class="metric-sub">Quản lý đầu: ${formatKm(route.managedInitLen)} km</div></div>
-      <div class="metric-card"><div class="metric-label">Tổng số Măng xông trên tuyến</div><div class="metric-value">${route.manholes.length} măng xông</div><div class="metric-sub">Gốc: <b>${goc}</b> | Phát sinh: <b>${ps}</b> | Ảo: <b>${ao}</b></div></div>
-      <div class="metric-card"><div class="metric-label">Dung lượng tuyến cáp</div><div class="metric-value">${route.fibers?.length || 0} sợi</div><div class="metric-sub">Biến thiên chiều dài: <b>${formatSignedMeters(addedFromNewMx)} m</b></div></div>
-    `;
+    const { managedTotal, routeTotal } = calcRouteLengths(route);
+    const odfNode = getOdfNode(route);
+
+    document.getElementById("reportHeaderTitle").textContent = `BÁO CÁO THỐNG KÊ CÁC ĐIỂM SUY HAO: ${route.name}`;
+    document.getElementById("reportSubInfo").textContent =
+      `Chiều dài khởi tạo: ${formatKm(route.initLen)} km | Chiều dài Đài quản lý: ${formatKm(managedTotal)} km | Tổng chiều dài tuyến (sau MX): ${formatKm(routeTotal)} km`;
+
+    const attenuationPoints = [];
+
+    const odfSh = String(odfNode.attenuation ?? "").trim();
+    if (odfSh !== "") {
+      attenuationPoints.push({
+        isOdf: true,
+        name: "ODF",
+        date: odfNode.date || "",
+        distance: Number(formatKm(odfNode.distance || 0).replace(/,/g, ".")) || (Number(odfNode.distance) || 0),
+        attenuation: odfSh
+      });
+    }
+
+    route.manholes.forEach(mx => {
+      const rawSh = mx.attenuation !== undefined ? mx.attenuation : (mx.note || "");
+      const shVal = String(rawSh ?? "").trim();
+      if (shVal !== "") {
+        attenuationPoints.push({
+          isOdf: false,
+          name: mx.name,
+          date: mx.date || "",
+          distance: Number(mx.distance) || 0,
+          attenuation: shVal
+        });
+      }
+    });
+
+    document.getElementById("repMxBadge").textContent = `${attenuationPoints.length} điểm suy hao`;
+
+    if (!attenuationPoints.length) {
+      document.getElementById("repMxBody").innerHTML =
+        `<tr><td colspan="4" style="text-align:center; color:var(--muted);">Chưa có điểm nào được nhập giá trị suy hao trên tuyến</td></tr>`;
+      return;
+    }
+
+    document.getElementById("repMxBody").innerHTML = attenuationPoints.map(item => `
+      <tr style="${item.isOdf ? 'background:#f0f9ff;' : ''}">
+        <td><b style="color:${item.isOdf ? '#0369a1' : 'var(--primary)'};">${escapeHtml(item.name)}</b></td>
+        <td>${escapeHtml(formatDateDisplay(item.date))}</td>
+        <td class="num" style="font-weight:700;">${formatKm(item.distance)}</td>
+        <td style="color:var(--danger); font-weight:600;">${escapeHtml(item.attenuation)}</td>
+      </tr>
+    `).join("");
   }
-  function renderAll() { const r = getActiveRoute(); if (!r) return; normalizeManholes(r); renderRouteTabs(); renderMetrics(); renderMxTable(); renderReports(); renderAllRoutesAttenuationReport(); }
-  function renderReports() { /* giữ nguyên logic thống kê */ }
-  function renderAllRoutesAttenuationReport() { /* giữ nguyên logic thống kê toàn tuyến */ }
-  function openFirebaseConfigModal() { document.getElementById("fbConfigInput").value = JSON.stringify(fbSettings.config, null, 2); document.getElementById("fbRequireAuth").checked = !!fbSettings.requireAuth; document.getElementById("firebaseConfigModal").classList.add("open"); }
-  function saveFirebaseConfig() { const cfg = JSON.parse(document.getElementById("fbConfigInput").value); const req = document.getElementById("fbRequireAuth").checked; fbSettings = { config: cfg, requireAuth: req }; localStorage.setItem(FB_CONFIG_KEY, JSON.stringify(fbSettings)); closeModal("firebaseConfigModal"); connectFirebase(cfg, req); }
-  function resetToDefaultFirebase() { localStorage.removeItem(FB_CONFIG_KEY); fbSettings = { config: DEFAULT_FIREBASE_CONFIG, requireAuth: false }; connectFirebase(DEFAULT_FIREBASE_CONFIG, false); }
-  function openAuthModal() { document.getElementById("authModal").classList.add("open"); }
-  async function submitLogin() { await fbAuth.signInWithEmailAndPassword(document.getElementById("authEmail").value.trim(), document.getElementById("authPassword").value); closeModal("authModal"); }
-  async function logoutUser() { await fbAuth.signOut(); }
-  function updateMxPreviewCode() { const r = getActiveRoute(); const d = Number(document.getElementById("mxDistance").value) || 0; const pos = r.manholes.filter(m => m.id !== editingMxId && (Number(m.distance) || 0) <= d).length + 1; document.getElementById("mxPreviewCode").value = `Mx${pos}`; }
-  function onMxStartDistInput() { updateMxPreviewCode(); }
-  function onMxEndDistInput() {}
-  function saveMx() {
+
+  function formatTestTimeDisplay(rawVal, fallbackDate) {
+    if (rawVal) {
+      const s = String(rawVal).trim();
+      const dt = new Date(s);
+      if (!isNaN(dt.getTime()) && s.includes("T")) {
+        return dt.toLocaleString("vi-VN", {
+          year: "numeric",
+          month: "2-digit",
+          day: "2-digit",
+          hour: "2-digit",
+          minute: "2-digit"
+        });
+      }
+      return s;
+    }
+    return fallbackDate ? formatDateDisplay(fallbackDate) : "Chưa cập nhật";
+  }
+
+  function collectAllAttenuationPoints() {
+    const list = [];
+    (appData.routes || []).forEach(route => {
+      normalizeManholes(route);
+      const odfNode = getOdfNode(route);
+      const totalKm = getRouteTotalKm(route);
+      const odfDistStart = Number(odfNode.distance) || 0;
+      const odfDistEnd = odfNode.distanceToEnd !== undefined && odfNode.distanceToEnd !== ""
+        ? Number(odfNode.distanceToEnd)
+        : Math.max(0, Number((totalKm - odfDistStart).toFixed(4)));
+
+      const odfSh = String(odfNode.attenuation ?? "").trim();
+      if (odfSh !== "") {
+        list.push({
+          routeId: route.id,
+          routeName: route.name,
+          code: "ODF",
+          type: odfNode.type || "Điểm đầu tuyến",
+          distStart: odfDistStart,
+          distEnd: odfDistEnd,
+          attenuation: odfSh,
+          testTimeRaw: odfNode.testTime || "",
+          testTimeDisplay: formatTestTimeDisplay(odfNode.testTime, odfNode.date),
+          address: odfNode.address || odfNode.spliceDetail || "",
+          isOdf: true
+        });
+      }
+
+      (route.manholes || []).forEach(mx => {
+        const rawSh = mx.attenuation !== undefined ? mx.attenuation : (mx.note || "");
+        const shVal = String(rawSh ?? "").trim();
+        if (shVal !== "") {
+          list.push({
+            routeId: route.id,
+            routeName: route.name,
+            code: mx.name,
+            type: normalizeMxTypeLabel(mx.type),
+            distStart: Number(mx.distance) || 0,
+            distEnd: getMxDistanceToEnd(route, mx),
+            attenuation: shVal,
+            testTimeRaw: mx.testTime || "",
+            testTimeDisplay: formatTestTimeDisplay(mx.testTime, mx.date),
+            address: mx.address || mx.spliceDetail || "",
+            isOdf: false
+          });
+        }
+      });
+    });
+    return list;
+  }
+
+  function resetAllReportFilters() {
+    document.getElementById("allRepRouteFilter").value = "ALL";
+    document.getElementById("allRepSearch").value = "";
+    renderAllRoutesAttenuationReport();
+  }
+
+  function renderAllRoutesAttenuationReport() {
+    const selectEl = document.getElementById("allRepRouteFilter");
+    const tbody = document.getElementById("allRepBody");
+    const badge = document.getElementById("allRepBadge");
+    const subInfo = document.getElementById("allReportSubInfo");
+    if (!selectEl || !tbody) return;
+
+    const prevVal = selectEl.value || "ALL";
+    selectEl.innerHTML = `<option value="ALL">Tất cả tuyến cáp (${appData.routes.length})</option>` +
+      appData.routes.map(r => `<option value="${escapeHtml(r.id)}">${escapeHtml(r.name)}</option>`).join("");
+    if ([...selectEl.options].some(o => o.value === prevVal)) {
+      selectEl.value = prevVal;
+    }
+
+    const filterRouteId = selectEl.value;
+    const keyword = (document.getElementById("allRepSearch")?.value || "").trim().toLowerCase();
+
+    const allPoints = collectAllAttenuationPoints();
+    const filtered = allPoints.filter(item => {
+      if (filterRouteId !== "ALL" && item.routeId !== filterRouteId) return false;
+      if (!keyword) return true;
+      const hay = `${item.routeName} ${item.code} ${item.type} ${item.attenuation} ${item.testTimeDisplay} ${item.address}`.toLowerCase();
+      return hay.includes(keyword);
+    });
+
+    const measuredCount = filtered.filter(p => p.testTimeRaw).length;
+    if (subInfo) {
+      subInfo.textContent = `Tổng số tuyến: ${appData.routes.length} | Tổng điểm suy hao hiển thị: ${filtered.length} | Đã ghi nhận giờ đo kiểm: ${measuredCount}`;
+    }
+    if (badge) {
+      badge.textContent = `${filtered.length} điểm suy hao`;
+    }
+
+    if (!filtered.length) {
+      tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; color:var(--muted);">Không có điểm suy hao phù hợp với bộ lọc</td></tr>`;
+      return;
+    }
+
+    tbody.innerHTML = filtered.map(item => `
+      <tr style="${item.isOdf ? "background:#f0f9ff;" : ""}">
+        <td><b>${escapeHtml(item.routeName)}</b></td>
+        <td><b style="color:${item.isOdf ? "#0369a1" : "var(--primary)"};">${escapeHtml(item.code)}</b></td>
+        <td><span class="badge ${item.isOdf ? "badge-active" : getMxTypeBadgeClass(item.type)}">${escapeHtml(item.type)}</span></td>
+        <td class="num" style="font-weight:700;">${formatKm(item.distStart)}</td>
+        <td class="num" style="font-weight:600; color:#0369a1;">${formatKm(item.distEnd)}</td>
+        <td style="color:var(--danger); font-weight:700;">${escapeHtml(item.attenuation)}</td>
+        <td>${escapeHtml(item.testTimeDisplay)}</td>
+        <td>${escapeHtml(item.address)}</td>
+      </tr>
+    `).join("");
+  }
+
+  function exportAllAttenuationExcel() {
+    if (typeof XLSX === "undefined") {
+      alert("Thư viện Excel đang tải, vui lòng thử lại sau giây lát!");
+      return;
+    }
+    const points = collectAllAttenuationPoints();
+    const rows = [
+      ["THỐNG KÊ CÁC ĐIỂM SUY HAO TRÊN CÁC TUYẾN CÁP & THỜI GIAN ĐO KIỂM"],
+      ["Ngày xuất:", new Date().toLocaleString("vi-VN")],
+      [],
+      ["Tuyến cáp", "Ký hiệu", "Phân loại", "KC điểm đầu (km)", "KC điểm đích (km)", "Suy hao", "Thời gian đo kiểm", "Địa chỉ / Ghi chú"]
+    ];
+    points.forEach(p => {
+      rows.push([
+        p.routeName,
+        p.code,
+        p.type,
+        p.distStart,
+        p.distEnd,
+        p.attenuation,
+        p.testTimeDisplay,
+        p.address
+      ]);
+    });
+    const wb = XLSX.utils.book_new();
+    const ws = XLSX.utils.aoa_to_sheet(rows);
+    ws["!cols"] = [
+      { wch: 24 }, { wch: 11 }, { wch: 14 }, { wch: 16 },
+      { wch: 16 }, { wch: 18 }, { wch: 22 }, { wch: 36 }
+    ];
+    XLSX.utils.book_append_sheet(wb, ws, "Thong_Ke_Suy_Hao_Toan_Tuyen");
+    XLSX.writeFile(wb, `Thong_ke_suy_hao_toan_tuyen_${new Date().toISOString().slice(0, 10)}.xlsx`);
+    showToast("Đã xuất file Excel thống kê suy hao toàn tuyến!");
+  }
+
+  function updateOdfPreview() {
+    const count = Number(document.getElementById("rFiberCount").value) || 24;
+    const odfBase = document.getElementById("rOdfDefault").value.trim() || "ODF01";
+    const startPort = Math.max(1, Number(document.getElementById("rOdfStart").value) || 1);
+    const endPort = startPort + count - 1;
+    const startStr = formatOdfPort(odfBase, startPort);
+    const endStr = formatOdfPort(odfBase, endPort);
+    document.getElementById("odfPreviewText").textContent = `Dải ODF: ${startStr} → ${endStr}`;
+  }
+
+  function openRouteModal() {
+    if (!canEditData()) return;
+    editingRouteId = null;
+    document.getElementById("routeModalTitle").textContent = "Thêm tuyến cáp quang mới";
+    document.getElementById("rName").value = "";
+    document.getElementById("rInitLen").value = 5000;
+    document.getElementById("rManagedInitLen").value = 5000;
+    document.getElementById("rFiberCount").value = "24";
+    document.getElementById("rOdfDefault").value = "ODF01";
+    document.getElementById("rOdfStart").value = 1;
+    document.getElementById("rFiberCountGroup").classList.remove("hidden");
+    document.getElementById("rOdfDefaultGroup").classList.remove("hidden");
+    document.getElementById("rOdfStartGroup").classList.remove("hidden");
+    document.getElementById("rOdfPreviewGroup").classList.remove("hidden");
+    updateOdfPreview();
+    document.getElementById("routeModal").classList.add("open");
+  }
+
+  function openEditRouteModal() {
     if (!canEditData()) return;
     const route = getActiveRoute();
-    const item = {
-      type: normalizeMxTypeLabel(document.getElementById("mxType").value),
-      date: document.getElementById("mxDate").value || getTodayInputValue(),
-      gps: document.getElementById("mxGps").value.trim(),
-      address: document.getElementById("mxAddress").value.trim(),
-      distance: Number(document.getElementById("mxDistance").value) || 0,
-      distanceToEnd: Number(document.getElementById("mxDistanceToEnd").value) || 0,
-      addedLen: Number(document.getElementById("mxAddedLen").value) || 0,
-      spliceDetail: document.getElementById("mxSpliceDetail").value.trim(),
-      attenuation: document.getElementById("mxAttenuation").value.trim(),
-      testTime: document.getElementById("mxTestTime").value || ""
-    };
-    if (!item.address) { alert("Vui lòng nhập địa chỉ lắp đặt măng xông!"); return; }
-    if (editingMxId) Object.assign(route.manholes.find(m => m.id === editingMxId), item);
-    else route.manholes.push({ id: "mx_" + Date.now(), name: "", ...item });
-    normalizeManholes(route); syncRouteToFirestore(route); closeModal("mxModal"); renderAll();
+    editingRouteId = route.id;
+    document.getElementById("routeModalTitle").textContent = "Cập nhật thông số tuyến cáp";
+    document.getElementById("rName").value = route.name;
+    document.getElementById("rInitLen").value = route.initLen;
+    document.getElementById("rManagedInitLen").value = route.managedInitLen;
+    document.getElementById("rFiberCountGroup").classList.add("hidden");
+    document.getElementById("rOdfDefaultGroup").classList.add("hidden");
+    document.getElementById("rOdfStartGroup").classList.add("hidden");
+    document.getElementById("rOdfPreviewGroup").classList.add("hidden");
+    document.getElementById("routeModal").classList.add("open");
   }
-  function deleteEditingMx() { if (editingMxId && deleteMx(editingMxId)) closeModal("mxModal"); }
-  function deleteMx(mxId) {
-    if (!isAdminRole()) return false;
-    const route = getActiveRoute();
-    route.manholes = route.manholes.filter(m => m.id !== mxId);
-    normalizeManholes(route); syncRouteToFirestore(route); renderAll(); return true;
-  }
-  function openRouteModal() { if (canEditData()) { editingRouteId = null; document.getElementById("routeModal").classList.add("open"); } }
-  function openEditRouteModal() { if (canEditData()) { const r = getActiveRoute(); editingRouteId = r.id; document.getElementById("rName").value = r.name; document.getElementById("rInitLen").value = r.initLen; document.getElementById("rManagedInitLen").value = r.managedInitLen; document.getElementById("routeModal").classList.add("open"); } }
-  function saveRoute() { if (!canEditData()) return; const name = document.getElementById("rName").value.trim(); if (!name) return; const r = editingRouteId ? appData.routes.find(x => x.id === editingRouteId) : { id: "route_" + Date.now(), name, initLen: 5000, managedInitLen: 5000, odfNode: { name: "ODF", address: "ODF01", distance: 0, addedLen: 0 }, manholes: [], attenuations: [], fibers: [] }; r.name = name; r.initLen = Number(document.getElementById("rInitLen").value) || 0; r.managedInitLen = Number(document.getElementById("rManagedInitLen").value) || 0; if (!editingRouteId) { appData.routes.push(r); appData.activeRouteId = r.id; } syncRouteToFirestore(r); closeModal("routeModal"); renderAll(); }
-  async function deleteCurrentRoute() { if (!isAdminRole() || appData.routes.length <= 1) return; const r = getActiveRoute(); appData.routes = appData.routes.filter(x => x.id !== r.id); appData.activeRouteId = appData.routes[0].id; saveLocalOnly(); if (canWriteCloud()) await fbDb.collection(COLLECTION_ROUTES).doc(r.id).delete(); renderAll(); }
-  function exportExcel() {}
-  function exportAllAttenuationExcel() {}
-  function exportCSV() {}
-  function exportJSON() {}
-  function importJSON() {}
-  function openExcelImportModal() { if (canEditData()) document.getElementById("excelImportModal").classList.add("open"); }
-  function downloadExcelTemplate() {}
-  function processExcelImport() {}
-  function updateOdfPreview() {}
 
+  function saveRoute() {
+    if (!canEditData()) return;
+    const name = document.getElementById("rName").value.trim();
+    const initLen = Number(document.getElementById("rInitLen").value) || 0;
+    const managedInitLen = Number(document.getElementById("rManagedInitLen").value) || 0;
+
+    if (!name) {
+      alert("Vui lòng nhập tên tuyến cáp!");
+      return;
+    }
+
+    let targetRoute = null;
+
+    if (editingRouteId) {
+      targetRoute = appData.routes.find(r => r.id === editingRouteId);
+      const oldTotal = calcRouteLengths(targetRoute).routeTotal;
+      targetRoute.name = name;
+      targetRoute.initLen = initLen;
+      targetRoute.managedInitLen = managedInitLen;
+      const newTotal = calcRouteLengths(targetRoute).routeTotal;
+      targetRoute.fibers.forEach(f => {
+        if (Number(f.measuredLen) === oldTotal) f.measuredLen = newTotal;
+      });
+    } else {
+      const count = Number(document.getElementById("rFiberCount").value) || 24;
+      const odfBase = document.getElementById("rOdfDefault").value.trim() || "ODF01";
+      const odfStart = Math.max(1, Number(document.getElementById("rOdfStart").value) || 1);
+      const newId = "route_" + Date.now();
+      const fibers = [];
+      for (let i = 1; i <= count; i++) {
+        const currentOdfPort = odfStart + i - 1;
+        fibers.push({
+          id: "f_" + newId + "_" + i,
+          index: i,
+          status: "Trống",
+          channel: "",
+          odf: formatOdfPort(odfBase, currentOdfPort),
+          mxNotes: {},
+          measuredLen: initLen,
+          spliceInfo: "Hàn thông suốt",
+          note: ""
+        });
+      }
+      targetRoute = {
+        id: newId,
+        name,
+        initLen,
+        managedInitLen,
+        odfNode: {
+          name: "ODF",
+          type: "Điểm đầu tuyến",
+          address: `${formatOdfPort(odfBase, odfStart)} → ${formatOdfPort(odfBase, odfStart + count - 1)}`,
+          gps: "",
+          distance: 0,
+          addedLen: 0,
+          spliceDetail: "",
+          attenuation: ""
+        },
+        manholes: [],
+        attenuations: [],
+        fibers
+      };
+      appData.routes.push(targetRoute);
+      appData.activeRouteId = newId;
+    }
+
+    syncRouteToFirestore(targetRoute);
+    closeModal("routeModal");
+    renderAll();
+  }
+
+  async function deleteCurrentRoute() {
+    if (currentUserRole !== "admin") {
+      alert("Tài khoản Operator không có quyền xóa tuyến cáp!");
+      return;
+    }
+    if (appData.routes.length <= 1) {
+      alert("Phải giữ lại ít nhất 01 tuyến cáp trong hệ thống.");
+      return;
+    }
+    const route = getActiveRoute();
+    if (!confirm(`Xác nhận xóa toàn bộ dữ liệu tuyến "${route.name}"?`)) return;
+
+    const deletedId = route.id;
+    appData.routes = appData.routes.filter(r => r.id !== deletedId);
+    appData.activeRouteId = appData.routes[0].id;
+    saveLocalOnly();
+
+    if (isCloudConnected && fbDb && canWriteCloud()) {
+      try {
+        await fbDb.collection(COLLECTION_ROUTES).doc(deletedId).delete();
+        showToast("Đã xóa tuyến cáp trên Cloud.");
+      } catch (err) {
+        alert("Lỗi xóa tuyến trên Cloud: " + err.message);
+      }
+    }
+    renderAll();
+  }
+
+  function updateMxPreviewCode() {
+    const route = getActiveRoute();
+    const dist = Number(document.getElementById("mxDistance").value) || 0;
+    const otherManholes = route.manholes.filter(m => m.id !== editingMxId);
+    const position = otherManholes.filter(m => (Number(m.distance) || 0) <= dist).length + 1;
+    document.getElementById("mxPreviewCode").value = `Mx${position}`;
+  }
+
+  function canEditOdfOrMx() {
+    return currentUserRole === "admin" || currentUserRole === "operator";
+  }
+
+  function setModalReadOnly(modalId, readOnly, saveBtnId) {
+    const modal = document.getElementById(modalId);
+    if (!modal) return;
+    modal.querySelectorAll("input, select, textarea").forEach(el => {
+      if (el.id === "mxPreviewCode" || el.hasAttribute("data-always-readonly")) return;
+      if (el.tagName === "SELECT" || el.type === "checkbox" || el.type === "date" || el.type === "datetime-local") {
+        el.disabled = readOnly;
+      } else {
+        el.readOnly = readOnly;
+      }
+    });
+    if (saveBtnId) {
+      const saveBtn = document.getElementById(saveBtnId);
+      if (saveBtn) saveBtn.classList.toggle("hidden", readOnly);
+    }
+    let notice = modal.querySelector(".readonly-notice");
+    if (readOnly) {
+      if (!notice) {
+        notice = document.createElement("div");
+        notice.className = "readonly-notice preview-box";
+        notice.style.marginBottom = "10px";
+        notice.style.background = "#fef3c7";
+        notice.style.borderColor = "#f59e0b";
+        notice.style.color = "#92400e";
+        notice.textContent = "Chế độ Chỉ xem (Viewer): Bạn chỉ có thể xem thông số, không thể chỉnh sửa hoặc lưu thay đổi.";
+        const h3 = modal.querySelector("h3");
+        if (h3) h3.insertAdjacentElement("afterend", notice);
+      }
+    } else if (notice) {
+      notice.remove();
+    }
+  }
+
+  function openEditOdfRowModal() {
+    const readOnly = isViewerRole();
+    if (!readOnly && fbSettings.requireAuth && !currentUser) {
+      showToast("Vui lòng đăng nhập tài khoản Trạm để thao tác dữ liệu!");
+      openAuthModal();
+      return;
+    }
+    const route = getActiveRoute();
+    const odfNode = getOdfNode(route);
+    document.getElementById("odfRowType").value = odfNode.type || "Điểm đầu tuyến";
+    document.getElementById("odfRowDate").value = odfNode.date || getTodayInputValue();
+    document.getElementById("odfRowAddress").value = odfNode.address || "";
+    document.getElementById("odfRowGps").value = odfNode.gps || "";
+    document.getElementById("odfRowDistance").value = Number(odfNode.distance) || 0;
+    document.getElementById("odfRowAddedLen").value = Number(odfNode.addedLen) || 0;
+    document.getElementById("odfRowSpliceDetail").value = odfNode.spliceDetail || "";
+    document.getElementById("odfRowAttenuation").value = odfNode.attenuation || "";
+    document.getElementById("odfRowTestTime").value = odfNode.testTime || "";
+    setModalReadOnly("odfRowModal", readOnly, "odfSaveBtn");
+    document.getElementById("odfRowModal").classList.add("open");
+  }
+
+  function saveOdfRow() {
+    if (!canEditOdfOrMx()) {
+      showToast("Tài khoản Chỉ xem (Viewer) không có quyền sửa thông tin ODF!");
+      return;
+    }
+    if (!canEditData()) return;
+    const address = document.getElementById("odfRowAddress").value.trim();
+    if (!address) {
+      alert("Vui lòng nhập địa chỉ lắp đặt ODF!");
+      return;
+    }
+    const route = getActiveRoute();
+    const oldTotal = calcRouteLengths(route).routeTotal;
+    const odfNode = getOdfNode(route);
+    odfNode.name = "ODF";
+    odfNode.type = document.getElementById("odfRowType").value.trim() || "Điểm đầu tuyến";
+    odfNode.date = document.getElementById("odfRowDate").value || getTodayInputValue();
+    odfNode.address = address;
+    odfNode.gps = document.getElementById("odfRowGps").value.trim();
+    odfNode.distance = Number(document.getElementById("odfRowDistance").value) || 0;
+    odfNode.addedLen = Number(document.getElementById("odfRowAddedLen").value) || 0;
+    odfNode.spliceDetail = document.getElementById("odfRowSpliceDetail").value.trim();
+    odfNode.attenuation = document.getElementById("odfRowAttenuation").value.trim();
+    odfNode.testTime = document.getElementById("odfRowTestTime").value || "";
+
+    const newTotal = calcRouteLengths(route).routeTotal;
+    if (Array.isArray(route.fibers)) {
+      route.fibers.forEach(f => {
+        if (Number(f.measuredLen) === oldTotal) {
+          f.measuredLen = newTotal;
+        }
+      });
+    }
+
+    syncRouteToFirestore(route);
+    closeModal("odfRowModal");
+    renderAll();
+  }
+
+  function onMxStartDistInput() {
+    updateMxPreviewCode();
+    const route = getActiveRoute();
+    const startRaw = document.getElementById("mxDistance").value.trim();
+    const endEl = document.getElementById("mxDistanceToEnd");
+    if (startRaw !== "" && !isNaN(Number(startRaw)) && route) {
+      const totalKm = getRouteTotalKm(route);
+      if (totalKm > 0) {
+        const rem = Math.max(0, Number((totalKm - Number(startRaw)).toFixed(4)));
+        endEl.value = rem;
+      }
+    }
+  }
+
+  function onMxEndDistInput() {
+    // Allow user to freely edit distance to destination; if start distance is empty and route total is known, auto-fill start distance
+    const route = getActiveRoute();
+    const startEl = document.getElementById("mxDistance");
+    const endRaw = document.getElementById("mxDistanceToEnd").value.trim();
+    if (startEl.value.trim() === "" && endRaw !== "" && !isNaN(Number(endRaw)) && route) {
+      const totalKm = getRouteTotalKm(route);
+      if (totalKm > 0) {
+        startEl.value = Math.max(0, Number((totalKm - Number(endRaw)).toFixed(4)));
+        updateMxPreviewCode();
+      }
+    }
+  }
+
+  function openMxModal() {
+    if (!canEditData()) return;
+    const route = getActiveRoute();
+    const totalKm = route ? getRouteTotalKm(route) : 0;
+    const defaultStart = 0.15;
+    const defaultEnd = totalKm > 0 ? Math.max(0, Number((totalKm - defaultStart).toFixed(4))) : 0;
+
+    editingMxId = null;
+    document.getElementById("mxDeleteBtn").classList.add("hidden");
+    document.getElementById("mxModalTitle").textContent = "Chèn Măng xông mới trên tuyến";
+    document.getElementById("mxSaveBtn").textContent = "Chèn măng xông";
+    document.getElementById("mxType").value = "phát sinh";
+    document.getElementById("mxDate").value = getTodayInputValue();
+    document.getElementById("mxGps").value = "";
+    document.getElementById("mxAddress").value = "";
+    document.getElementById("mxDistance").value = defaultStart;
+    document.getElementById("mxAddedLen").value = 0;
+    document.getElementById("mxSpliceDetail").value = "";
+    document.getElementById("mxAttenuation").value = "";
+    document.getElementById("mxTestTime").value = "";
+    setModalReadOnly("mxModal", false, "mxSaveBtn");
+    updateMxPreviewCode();
+    document.getElementById("mxModal").classList.add("open");
+  }
+
+  function openEditMxModal(mxId) {
+    const readOnly = isViewerRole();
+    if (!readOnly && fbSettings.requireAuth && !currentUser) {
+      showToast("Vui lòng đăng nhập tài khoản Trạm để thao tác dữ liệu!");
+      openAuthModal();
+      return;
+    }
+    const route = getActiveRoute();
+    const mx = route.manholes.find(m => m.id === mxId);
+    if (!mx) return;
+
+    editingMxId = mx.id;
+    const delBtn = document.getElementById("mxDeleteBtn");
+    if (delBtn) {
+      delBtn.classList.toggle("hidden", readOnly || !isAdminRole());
+    }
+    document.getElementById("mxModalTitle").textContent = readOnly
+      ? `Thông số măng xông (${mx.name}) - Chỉ xem`
+      : `Cập nhật thông số măng xông (${mx.name})`;
+    document.getElementById("mxSaveBtn").textContent = "Cập nhật măng xông";
+    document.getElementById("mxType").value = normalizeMxTypeLabel(mx.type);
+    document.getElementById("mxDate").value = mx.date || getTodayInputValue();
+    document.getElementById("mxGps").value = mx.gps || "";
+    document.getElementById("mxAddress").value = mx.address;
+    document.getElementById("mxDistance").value = mx.distance;
+    document.getElementById("mxAddedLen").value = (mx.addedLen !== undefined && mx.addedLen !== null) ? mx.addedLen : 0;
+    document.getElementById("mxSpliceDetail").value = mx.spliceDetail || "";
+    document.getElementById("mxAttenuation").value = mx.attenuation !== undefined ? mx.attenuation : (mx.note || "");
+    document.getElementById("mxTestTime").value = mx.testTime || "";
+    setModalReadOnly("mxModal", readOnly, "mxSaveBtn");
+    updateMxPreviewCode();
+    document.getElementById("mxModal").classList.add("open");
+  }
+
+  function saveMx() {
+    if (!canEditData()) return;
+    const type = normalizeMxTypeLabel(document.getElementById("mxType").value);
+    const date = document.getElementById("mxDate").value || getTodayInputValue();
+    const gps = document.getElementById("mxGps").value.trim();
+    const address = document.getElementById("mxAddress").value.trim();
+    const distStartRaw = document.getElementById("mxDistance").value.trim();
+    const addedLenRaw = document.getElementById("mxAddedLen").value.trim();
+    const spliceDetail = document.getElementById("mxSpliceDetail").value.trim();
+    const attenuation = document.getElementById("mxAttenuation").value.trim();
+    const testTime = document.getElementById("mxTestTime").value || "";
+
+    if (!address) {
+      alert("Vui lòng nhập địa chỉ lắp đặt măng xông!");
+      document.getElementById("mxAddress").focus();
+      return;
+    }
+    if (distStartRaw === "" || isNaN(Number(distStartRaw)) || Number(distStartRaw) < 0) {
+      alert("Khoảng cách (km) không được để trống và phải >= 0!");
+      document.getElementById("mxDistance").focus();
+      return;
+    }
+    if (addedLenRaw === "" || isNaN(Number(addedLenRaw))) {
+      alert("Khoảng cách / độ dài cáp chèn thêm (+) hoặc bớt đi (-) không được để trống (nhập 0 nếu không thay đổi)!");
+      document.getElementById("mxAddedLen").focus();
+      return;
+    }
+
+    const distance = Number(distStartRaw);
+    const routeForCalc = getActiveRoute();
+    const totalKmForCalc = routeForCalc ? getRouteTotalKm(routeForCalc) : 0;
+    const distanceToEnd = totalKmForCalc > 0 ? Math.max(0, Number((totalKmForCalc - distance).toFixed(4))) : 0;
+    const addedLen = Number(addedLenRaw);
+
+    const route = getActiveRoute();
+    const oldTotal = calcRouteLengths(route).routeTotal;
+
+    if (editingMxId) {
+      const mx = route.manholes.find(m => m.id === editingMxId);
+      if (mx) {
+        mx.type = type;
+        mx.date = date;
+        mx.gps = gps;
+        mx.address = address;
+        mx.distance = distance;
+        mx.distanceToEnd = distanceToEnd;
+        mx.addedLen = addedLen;
+        mx.spliceDetail = spliceDetail;
+        mx.attenuation = attenuation;
+        mx.testTime = testTime;
+      }
+    } else {
+      route.manholes.push({
+        id: "mx_" + Date.now(),
+        name: "",
+        type,
+        date,
+        gps,
+        address,
+        distance,
+        distanceToEnd,
+        addedLen,
+        spliceDetail,
+        attenuation,
+        testTime
+      });
+    }
+
+    normalizeManholes(route);
+
+    const newTotal = calcRouteLengths(route).routeTotal;
+    if (Array.isArray(route.fibers)) {
+      route.fibers.forEach(f => {
+        if (Number(f.measuredLen) === oldTotal) {
+          f.measuredLen = newTotal;
+        }
+      });
+    }
+
+    syncRouteToFirestore(route);
+    closeModal("mxModal");
+    renderAll();
+  }
+
+  function deleteEditingMx() {
+    if (!editingMxId) return;
+    const targetId = editingMxId;
+    if (deleteMx(targetId)) {
+      closeModal("mxModal");
+    }
+  }
+
+  function deleteMx(mxId) {
+    if (!isAdminRole()) {
+      alert("Chỉ tài khoản Admin mới có quyền xóa bỏ măng xông hiện hữu!");
+      return false;
+    }
+    const route = getActiveRoute();
+    const target = route.manholes.find(m => m.id === mxId);
+    if (!target) return false;
+    if (!confirm(`Xác nhận xóa măng xông ${target.name} (${formatKm(target.distance)} km)? Các măng xông phía sau sẽ tự động đánh lại số thứ tự.`)) return false;
+
+    const oldTotal = calcRouteLengths(route).routeTotal;
+    route.manholes = route.manholes.filter(m => m.id !== mxId);
+    normalizeManholes(route);
+
+    const newTotal = calcRouteLengths(route).routeTotal;
+    if (Array.isArray(route.fibers)) {
+      route.fibers.forEach(f => {
+        if (Number(f.measuredLen) === oldTotal) {
+          f.measuredLen = newTotal;
+        }
+      });
+    }
+
+    syncRouteToFirestore(route);
+    renderAll();
+    showToast(`Đã xóa măng xông ${target.name} và cập nhật lại số thứ tự!`);
+    return true;
+  }
+
+  function closeModal(id) {
+    document.getElementById(id).classList.remove("open");
+  }
+
+  function switchView(view) {
+    document.getElementById("viewMain").classList.toggle("hidden", view !== "main");
+    document.getElementById("viewReport").classList.toggle("hidden", view !== "report");
+    document.getElementById("viewAllReport").classList.toggle("hidden", view !== "all_report");
+    document.getElementById("tabBtnMain").classList.toggle("active", view === "main");
+    document.getElementById("tabBtnReport").classList.toggle("active", view === "report");
+    document.getElementById("tabBtnAllReport").classList.toggle("active", view === "all_report");
+    if (view === "report") renderReports();
+    if (view === "all_report") renderAllRoutesAttenuationReport();
+  }
+
+  function exportCSV() {
+    const route = getActiveRoute();
+    normalizeManholes(route);
+    const { managedTotal, routeTotal } = calcRouteLengths(route);
+    const odfNode = getOdfNode(route);
+
+    const totalKm = getRouteTotalKm(route);
+    const odfDistStart = Number(odfNode.distance) || 0;
+    const odfDistEnd = odfNode.distanceToEnd !== undefined && odfNode.distanceToEnd !== ""
+      ? Number(odfNode.distanceToEnd)
+      : Math.max(0, Number((totalKm - odfDistStart).toFixed(4)));
+
+    const headers = [
+      "Tên tuyến cáp",
+      "Ký hiệu",
+      "Phân loại",
+      "Ngày/tháng/năm",
+      "Địa chỉ lắp đặt",
+      "GPS",
+      "Khoảng cách từ điểm đầu (km)",
+      "Khoảng cách đến điểm đích (km)",
+      "Chi tiết hàn nối",
+      "Suy hao",
+      "Dài thêm / bớt (m)",
+      "Chiều dài Đài quản lý (m)",
+      "Tổng chiều dài tuyến (m)"
+    ];
+
+    const odfCsvRow = [
+      route.name,
+      "ODF",
+      odfNode.type || "Điểm đầu tuyến",
+      formatDateDisplay(odfNode.date || ""),
+      odfNode.address || "",
+      odfNode.gps || "",
+      odfDistStart,
+      odfDistEnd,
+      odfNode.spliceDetail || "",
+      odfNode.attenuation || "",
+      Number(odfNode.addedLen) || 0,
+      managedTotal,
+      routeTotal
+    ];
+
+    const mxCsvRows = route.manholes.map(m => [
+      route.name,
+      m.name,
+      normalizeMxTypeLabel(m.type),
+      formatDateDisplay(m.date || ""),
+      m.address,
+      m.gps || "",
+      Number(m.distance) || 0,
+      getMxDistanceToEnd(route, m),
+      m.spliceDetail || "",
+      m.attenuation !== undefined ? m.attenuation : (m.note || ""),
+      m.addedLen,
+      managedTotal,
+      routeTotal
+    ]);
+
+    const rows = [odfCsvRow, ...mxCsvRows];
+
+    const csvContent = "\uFEFF" + [headers, ...rows]
+      .map(row => row.map(cell => `"${String(cell ?? "").replace(/"/g, '""')}"`).join(","))
+      .join("\n");
+
+    const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `${route.name.replace(/[^a-zA-Z0-9-_]/g, "_")}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function exportJSON() {
+    const blob = new Blob([JSON.stringify(appData, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `Du_lieu_tuyen_cap_${new Date().toISOString().slice(0,10)}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function importJSON(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = e => {
+      try {
+        const parsed = JSON.parse(e.target.result);
+        if (parsed && Array.isArray(parsed.routes)) {
+          appData = parsed;
+          appData.routes.forEach(r => {
+            normalizeManholes(r);
+            r.fibers.forEach(f => {
+              if (!f.mxNotes || typeof f.mxNotes !== "object") f.mxNotes = {};
+            });
+          });
+          saveLocalOnly();
+          renderAll();
+          if (isCloudConnected) {
+            if (confirm("Nạp file JSON thành công! Bạn có muốn đẩy toàn bộ dữ liệu vừa nạp lên Firebase Cloud để các trạm cùng đồng bộ không?")) {
+              pushLocalToFirestore();
+            }
+          } else {
+            alert("Nạp dữ liệu thành công!");
+          }
+        } else {
+          alert("File JSON không đúng định dạng hệ thống.");
+        }
+      } catch (err) {
+        alert("Lỗi đọc file JSON: " + err.message);
+      }
+    };
+    reader.readAsText(file);
+    event.target.value = "";
+  }
+
+  function sanitizeSheetName(name, usedSet) {
+    let clean = String(name || "Tuyen_Cap")
+      .replace(/[\\/?*[\]:]/g, "_")
+      .trim()
+      .slice(0, 31) || "Tuyen_Cap";
+    let candidate = clean;
+    let counter = 2;
+    while (usedSet.has(candidate.toLowerCase())) {
+      const suffix = `_${counter++}`;
+      candidate = clean.slice(0, 31 - suffix.length) + suffix;
+    }
+    usedSet.add(candidate.toLowerCase());
+    return candidate;
+  }
+
+  function buildRouteWorksheet(route) {
+    normalizeManholes(route);
+    const { addedFromNewMx, managedTotal, routeTotal } = calcRouteLengths(route);
+    const odfNode = getOdfNode(route);
+
+    const sheetRows = [
+      ["BẢNG THEO DÕI BIẾN ĐỘNG TUYẾN CÁP QUANG & MĂNG XÔNG"],
+      ["Tên tuyến cáp:", route.name, "", "Chiều dài khởi tạo (m):", Number(route.initLen) || 0, "", "Chiều dài Đài QL đầu (m):", Number(route.managedInitLen) || 0],
+      ["Biến thiên MX (m):", addedFromNewMx, "", "Tổng chiều dài tuyến (m):", routeTotal, "", "Chiều dài Đài quản lý (m):", managedTotal],
+      [],
+      [
+        "Ký hiệu",
+        "Phân loại",
+        "Ngày/tháng/năm",
+        "Địa chỉ lắp đặt",
+        "GPS",
+        "Khoảng cách (km)",
+        "Chi tiết hàn nối",
+        "Suy hao",
+        "Dài thêm / bớt (m)"
+      ],
+      [
+        "ODF",
+        odfNode.type || "Điểm đầu tuyến",
+        formatDateDisplay(odfNode.date || ""),
+        odfNode.address || "",
+        odfNode.gps || "",
+        Number(formatKm(odfNode.distance || 0).replace(/,/g, ".")) || (Number(odfNode.distance) || 0),
+        odfNode.spliceDetail || "",
+        odfNode.attenuation || "",
+        Number(odfNode.addedLen) || 0
+      ]
+    ];
+
+    route.manholes.forEach(m => {
+      sheetRows.push([
+        m.name,
+        normalizeMxTypeLabel(m.type),
+        formatDateDisplay(m.date || ""),
+        m.address || "",
+        m.gps || "",
+        Number(m.distance) || 0,
+        m.spliceDetail || "",
+        m.attenuation !== undefined ? m.attenuation : (m.note || ""),
+        Number(m.addedLen) || 0
+      ]);
+    });
+
+    const ws = XLSX.utils.aoa_to_sheet(sheetRows);
+    ws["!cols"] = [
+      { wch: 11 }, // Ký hiệu
+      { wch: 16 }, // Phân loại
+      { wch: 15 }, // Ngày/tháng/năm
+      { wch: 36 }, // Địa chỉ lắp đặt
+      { wch: 24 }, // GPS
+      { wch: 16 }, // Khoảng cách (m)
+      { wch: 36 }, // Chi tiết hàn nối
+      { wch: 18 }, // Suy hao
+      { wch: 18 }  // Dài thêm / bớt (m)
+    ];
+    return ws;
+  }
+
+  function exportExcel() {
+    if (typeof XLSX === "undefined") {
+      alert("Thư viện xuất Excel đang tải, vui lòng thử lại sau giây lát!");
+      return;
+    }
+    const route = getActiveRoute();
+    if (!route) return;
+
+    const wb = XLSX.utils.book_new();
+    const usedNames = new Set();
+
+    // Sheet 1: Tuyến đang chọn
+    const mainWs = buildRouteWorksheet(route);
+    XLSX.utils.book_append_sheet(wb, mainWs, sanitizeSheetName(route.name, usedNames));
+
+    // Các Sheet tiếp theo (nếu hệ thống có nhiều tuyến)
+    appData.routes.forEach(r => {
+      if (r.id !== route.id) {
+        const ws = buildRouteWorksheet(r);
+        XLSX.utils.book_append_sheet(wb, ws, sanitizeSheetName(r.name, usedNames));
+      }
+    });
+
+    // Sheet cuối: Báo cáo thống kê các điểm suy hao của tuyến đang chọn
+    const odfNode = getOdfNode(route);
+    const shRows = [
+      ["BÁO CÁO THỐNG KÊ CÁC ĐIỂM SUY HAO - " + route.name],
+      [],
+      ["Ký hiệu", "Ngày/tháng/năm", "Khoảng cách (km)", "Suy hao"]
+    ];
+    if (String(odfNode.attenuation ?? "").trim() !== "") {
+      shRows.push([
+        "ODF",
+        formatDateDisplay(odfNode.date || ""),
+        Number(formatKm(odfNode.distance || 0).replace(/,/g, ".")) || (Number(odfNode.distance) || 0),
+        String(odfNode.attenuation).trim()
+      ]);
+    }
+    route.manholes.forEach(m => {
+      const shVal = String(m.attenuation !== undefined ? m.attenuation : (m.note || "")).trim();
+      if (shVal !== "") {
+        shRows.push([
+          m.name,
+          formatDateDisplay(m.date || ""),
+          Number(m.distance) || 0,
+          shVal
+        ]);
+      }
+    });
+    const shWs = XLSX.utils.aoa_to_sheet(shRows);
+    shWs["!cols"] = [{ wch: 12 }, { wch: 16 }, { wch: 18 }, { wch: 24 }];
+    XLSX.utils.book_append_sheet(wb, shWs, sanitizeSheetName("Diem_Suy_Hao", usedNames));
+
+    const fileName = `${route.name.replace(/[^a-zA-Z0-9-_]/g, "_")}_${new Date().toISOString().slice(0, 10)}.xlsx`;
+    XLSX.writeFile(wb, fileName);
+    showToast("Đã xuất file Excel (.xlsx) thành công!");
+  }
+
+  function downloadExcelTemplate() {
+    if (typeof XLSX === "undefined") {
+      alert("Thư viện Excel đang tải, vui lòng thử lại!");
+      return;
+    }
+    const wb = XLSX.utils.book_new();
+    const sampleRows = [
+      ["BẢNG THEO DÕI BIẾN ĐỘNG TUYẾN CÁP QUANG & MĂNG XÔNG"],
+      ["Tên tuyến cáp:", "TUYEN-MAU-24FO", "", "Chiều dài khởi tạo (m):", 5000, "", "Chiều dài Đài QL đầu (m):", 5000],
+      [],
+      [
+        "Ký hiệu",
+        "Phân loại",
+        "Ngày/tháng/năm",
+        "Địa chỉ lắp đặt",
+        "GPS",
+        "Khoảng cách (km)",
+        "Chi tiết hàn nối",
+        "Suy hao",
+        "Dài thêm / bớt (m)"
+      ],
+      ["ODF", "Điểm đầu tuyến", "15/01/2026", "ODF01-1A Trạm đầu", "21.024100, 105.840500", 0, "Hàn pigtail 24 sợi", "0.20 dB", 0],
+      ["Mx1", "gốc", "15/01/2026", "Hầm cáp cửa trạm", "21.024500, 105.841200", 120, "Hàn thẳng 24 sợi", "", 0],
+      ["Mx2", "phát sinh", "09/12/2026", "Cột 18 đường Giải Phóng", "21.001230, 105.841500", 450, "Chèn 35m cáp xử lý sự cố", "0.15 dB", 35],
+      ["Mx3", "ảo", "09/12/2026", "Điểm rẽ nhánh cột 25", "20.998100, 105.842100", 780, "Điểm ảo đối chiếu tuyến", "", 0]
+    ];
+    const ws = XLSX.utils.aoa_to_sheet(sampleRows);
+    ws["!cols"] = [
+      { wch: 11 }, { wch: 16 }, { wch: 15 }, { wch: 34 },
+      { wch: 24 }, { wch: 16 }, { wch: 34 }, { wch: 16 }, { wch: 18 }
+    ];
+    XLSX.utils.book_append_sheet(wb, ws, "TUYEN-MAU-24FO");
+    XLSX.writeFile(wb, "Mau_Nhap_Mang_Xong_Tuyen_Cap.xlsx");
+  }
+
+  function openExcelImportModal() {
+    if (!canEditData()) return;
+    document.getElementById("excelFileInput").value = "";
+    document.getElementById("excelImportModal").classList.add("open");
+  }
+
+  function parseExcelDateToISO(rawVal) {
+    if (rawVal === null || rawVal === undefined || rawVal === "") return getTodayInputValue();
+    if (typeof rawVal === "number" && rawVal > 20000) {
+      const utcDays = Math.floor(rawVal - 25569);
+      const d = new Date(utcDays * 86400 * 1000);
+      if (!isNaN(d.getTime())) {
+        return d.toISOString().slice(0, 10);
+      }
+    }
+    const s = String(rawVal).trim();
+    const dmy = s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
+    if (dmy) {
+      return `${dmy[3]}-${dmy[2].padStart(2, "0")}-${dmy[1].padStart(2, "0")}`;
+    }
+    const ymd = s.match(/^(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})$/);
+    if (ymd) {
+      return `${ymd[1]}-${ymd[2].padStart(2, "0")}-${ymd[3].padStart(2, "0")}`;
+    }
+    return getTodayInputValue();
+  }
+
+  function parseNumberCell(val) {
+    if (typeof val === "number") return isNaN(val) ? 0 : val;
+    if (!val) return 0;
+    const cleaned = String(val).replace(/,/g, "").replace(/[^\d.\-+]/g, "");
+    const num = Number(cleaned);
+    return isNaN(num) ? 0 : num;
+  }
+
+  function parseRouteFromWorksheet(ws, fallbackSheetName) {
+    const rows = XLSX.utils.sheet_to_json(ws, { header: 1, defval: "" });
+    if (!rows || !rows.length) return null;
+
+    let routeName = String(fallbackSheetName || "").trim();
+    let initLen = null;
+    let managedInitLen = null;
+    let headerRowIdx = -1;
+
+    // Quét metadata phía trên & tìm dòng tiêu đề bảng
+    for (let r = 0; r < rows.length; r++) {
+      const row = rows[r].map(c => String(c ?? "").trim());
+      const joinedLower = row.join(" | ").toLowerCase();
+
+      for (let c = 0; c < row.length - 1; c++) {
+        const key = row[c].toLowerCase();
+        if (key.includes("tên tuyến")) {
+          if (row[c + 1]) routeName = row[c + 1];
+        } else if (key.includes("khởi tạo")) {
+          initLen = parseNumberCell(row[c + 1]);
+        } else if (key.includes("đài ql đầu") || key.includes("quản lý đầu")) {
+          managedInitLen = parseNumberCell(row[c + 1]);
+        }
+      }
+
+      if (
+        (joinedLower.includes("ký hiệu") || joinedLower.includes("ky hieu")) &&
+        (joinedLower.includes("khoảng cách") || joinedLower.includes("khoang cach") || joinedLower.includes("địa chỉ"))
+      ) {
+        headerRowIdx = r;
+        break;
+      }
+    }
+
+    if (headerRowIdx === -1) return null;
+
+    const headers = rows[headerRowIdx].map(h => String(h ?? "").trim().toLowerCase());
+    const findCol = (keywords) => headers.findIndex(h => keywords.some(k => h.includes(k)));
+
+    const colCode = findCol(["ký hiệu", "ky hieu", "mã"]);
+    const colType = findCol(["phân loại", "phan loai", "loại"]);
+    const colDate = findCol(["ngày", "ngay", "thời gian"]);
+    const colAddr = findCol(["địa chỉ", "dia chi", "vị trí"]);
+    const colGps  = findCol(["gps", "tọa độ", "toa do"]);
+    const colDist = findCol(["khoảng cách", "khoang cach", "cự ly"]);
+    const colSplice = findCol(["hàn nối", "han noi", "chi tiết"]);
+    const colAtt  = findCol(["suy hao", "db"]);
+    const colAddLen = findCol(["dài thêm", "dai them", "bớt", "biến thiên"]);
+
+    let odfNode = null;
+    const manholes = [];
+
+    for (let r = headerRowIdx + 1; r < rows.length; r++) {
+      const row = rows[r];
+      if (!row || row.every(cell => String(cell ?? "").trim() === "")) continue;
+
+      const codeVal = colCode >= 0 ? String(row[colCode] ?? "").trim() : "";
+      const typeVal = colType >= 0 ? String(row[colType] ?? "").trim() : "";
+      const dateVal = colDate >= 0 ? parseExcelDateToISO(row[colDate]) : getTodayInputValue();
+      const addrVal = colAddr >= 0 ? String(row[colAddr] ?? "").trim() : "";
+      const gpsVal  = colGps >= 0 ? String(row[colGps] ?? "").trim() : "";
+      const distVal = colDist >= 0 ? parseNumberCell(row[colDist]) : 0;
+      const spliceVal = colSplice >= 0 ? String(row[colSplice] ?? "").trim() : "";
+      const attVal  = colAtt >= 0 ? String(row[colAtt] ?? "").trim() : "";
+      const addLenVal = colAddLen >= 0 ? parseNumberCell(row[colAddLen]) : 0;
+
+      if (!codeVal && !addrVal) continue;
+
+      if (codeVal.toUpperCase() === "ODF") {
+        odfNode = {
+          name: "ODF",
+          type: typeVal || "Điểm đầu tuyến",
+          date: dateVal,
+          address: addrVal || "ODF đầu tuyến",
+          gps: gpsVal,
+          distance: distVal,
+          spliceDetail: spliceVal,
+          attenuation: attVal,
+          addedLen: addLenVal
+        };
+      } else {
+        manholes.push({
+          id: "mx_" + Date.now() + "_" + r + "_" + Math.floor(Math.random() * 1000),
+          name: codeVal || "",
+          type: normalizeMxTypeLabel(typeVal),
+          date: dateVal,
+          address: addrVal || "(Chưa nhập địa chỉ)",
+          gps: gpsVal,
+          distance: distVal,
+          spliceDetail: spliceVal,
+          attenuation: attVal,
+          addedLen: addLenVal
+        });
+      }
+    }
+
+    return {
+      routeName,
+      initLen,
+      managedInitLen,
+      odfNode,
+      manholes
+    };
+  }
+
+  function processExcelImport() {
+    if (typeof XLSX === "undefined") {
+      alert("Thư viện đọc Excel đang tải, vui lòng thử lại sau giây lát!");
+      return;
+    }
+    const fileInput = document.getElementById("excelFileInput");
+    const file = fileInput.files[0];
+    if (!file) {
+      alert("Vui lòng chọn file Excel (.xlsx hoặc .xls)!");
+      return;
+    }
+
+    const mode = document.getElementById("excelImportMode").value;
+    const reader = new FileReader();
+
+    reader.onload = function (e) {
+      try {
+        const data = new Uint8Array(e.target.result);
+        const workbook = XLSX.read(data, { type: "array" });
+
+        if (!workbook.SheetNames || !workbook.SheetNames.length) {
+          alert("File Excel không có dữ liệu!");
+          return;
+        }
+
+        if (mode === "current_replace" || mode === "current_append") {
+          const firstSheetName = workbook.SheetNames[0];
+          const parsed = parseRouteFromWorksheet(workbook.Sheets[firstSheetName], firstSheetName);
+          if (!parsed || (!parsed.odfNode && !parsed.manholes.length)) {
+            alert("Không tìm thấy bảng dữ liệu hợp lệ trong Sheet đầu tiên! Vui lòng kiểm tra tiêu đề cột (Ký hiệu, Địa chỉ lắp đặt, Khoảng cách...).");
+            return;
+          }
+
+          const route = getActiveRoute();
+          const oldTotal = calcRouteLengths(route).routeTotal;
+
+          if (mode === "current_replace") {
+            if (parsed.initLen !== null && parsed.initLen > 0) route.initLen = parsed.initLen;
+            if (parsed.managedInitLen !== null && parsed.managedInitLen > 0) route.managedInitLen = parsed.managedInitLen;
+            if (parsed.odfNode) route.odfNode = parsed.odfNode;
+            route.manholes = parsed.manholes;
+          } else {
+            if (parsed.odfNode && !getOdfNode(route).address) {
+              route.odfNode = parsed.odfNode;
+            }
+            route.manholes = [...route.manholes, ...parsed.manholes];
+          }
+
+          normalizeManholes(route);
+          const newTotal = calcRouteLengths(route).routeTotal;
+          if (Array.isArray(route.fibers)) {
+            route.fibers.forEach(f => {
+              if (Number(f.measuredLen) === oldTotal) f.measuredLen = newTotal;
+            });
+          }
+
+          syncRouteToFirestore(route);
+          closeModal("excelImportModal");
+          renderAll();
+          showToast(`Đã nhập thành công ${parsed.manholes.length} măng xông vào tuyến ${route.name}!`);
+        } else {
+          // multi_routes: Nhập tất cả các sheet hợp lệ
+          let importedCount = 0;
+          workbook.SheetNames.forEach((sheetName, idx) => {
+            if (sheetName.toLowerCase().includes("suy_hao") || sheetName.toLowerCase().includes("suy hao")) return;
+            const parsed = parseRouteFromWorksheet(workbook.Sheets[sheetName], sheetName);
+            if (!parsed || (!parsed.odfNode && !parsed.manholes.length)) return;
+
+            const targetName = parsed.routeName || sheetName;
+            let existingRoute = appData.routes.find(
+              r => r.name.trim().toLowerCase() === targetName.trim().toLowerCase()
+            );
+
+            if (existingRoute) {
+              if (parsed.initLen !== null && parsed.initLen > 0) existingRoute.initLen = parsed.initLen;
+              if (parsed.managedInitLen !== null && parsed.managedInitLen > 0) existingRoute.managedInitLen = parsed.managedInitLen;
+              if (parsed.odfNode) existingRoute.odfNode = parsed.odfNode;
+              existingRoute.manholes = parsed.manholes;
+              normalizeManholes(existingRoute);
+              syncRouteToFirestore(existingRoute);
+            } else {
+              const newId = "route_" + Date.now() + "_" + idx;
+              const initL = parsed.initLen || 5000;
+              const manL = parsed.managedInitLen || initL;
+              const newRoute = {
+                id: newId,
+                name: targetName,
+                initLen: initL,
+                managedInitLen: manL,
+                odfNode: parsed.odfNode || {
+                  name: "ODF",
+                  type: "Điểm đầu tuyến",
+                  date: getTodayInputValue(),
+                  address: "ODF01",
+                  gps: "",
+                  distance: 0,
+                  spliceDetail: "",
+                  attenuation: "",
+                  addedLen: 0
+                },
+                manholes: parsed.manholes,
+                attenuations: [],
+                fibers: []
+              };
+              normalizeManholes(newRoute);
+              appData.routes.push(newRoute);
+              appData.activeRouteId = newId;
+              syncRouteToFirestore(newRoute);
+            }
+            importedCount++;
+          });
+
+          if (!importedCount) {
+            alert("Không tìm thấy Sheet nào có cấu trúc dữ liệu măng xông hợp lệ trong file Excel!");
+            return;
+          }
+
+          closeModal("excelImportModal");
+          renderAll();
+          showToast(`Đã nhập & đồng bộ ${importedCount} tuyến cáp từ file Excel!`);
+        }
+      } catch (err) {
+        console.error("Lỗi đọc Excel:", err);
+        alert("Lỗi khi xử lý file Excel: " + err.message);
+      }
+    };
+
+    reader.readAsArrayBuffer(file);
+  }
+
+  function escapeHtml(str) {
+    return String(str ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  // Khởi chạy
   loadLocalData();
   renderAll();
   initFirebase();
